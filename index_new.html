@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Grayscale - Start Bootstrap Theme</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <!-- SpinKit CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/spinkit/2.0.1/spinkit.min.css" />
+        <style>
+            #loader-wrapper {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: #000;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                transition: opacity 0.5s ease-out;
+            }
+            #loader-wrapper.fade-out {
+                opacity: 0;
+            }
+            .sk-fold {
+                --sk-color: #fff;
+            }
+            .bg-gray {
+                background-color: #1f1e1e !important;
+            }
+            .about-section {
+                scroll-margin-top: 120px;
+            }
+            .projects-details-section {
+                padding: 80px 0;
+                background-color: #404040;
+                margin-top: -150px;
+            }
+            /* Featured Project Content */
+            .featured-project-content {
+                padding: 20px 0 40px;
+                margin-top: -200px;
+            }
+            .project-indicators {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 15px !important;
+            }
+            .indicator {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.3);
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            .indicator.active {
+                background-color: #64a19d;
+                transform: scale(1.2);
+            }
+            .indicator:hover {
+                background-color: rgba(255, 255, 255, 0.6);
+            }
+            .featured-description {
+                font-size: 1.1rem;
+                line-height: 1.8;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+            /* Laptop Slider Header */
+            .laptop-header {
+                padding: 0px 0 0px;
+                margin-top: -120px;
+            }
+            .laptop-title {
+                font-size: 3rem;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 3px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+            .laptop-subtitle {
+                font-size: 1.2rem;
+                color: rgba(255, 255, 255, 0.7);
+                max-width: 700px;
+                margin: 0 auto -140px;
+                line-height: 1.6;
+            }
+            /* Laptop Slider Styles */
+            .laptop-wrapper {
+                position: relative;
+                width: 100%;
+                max-width: 1000px;
+                margin: 0 auto;
+                padding: 0 60px;
+            }
+            .laptop-frame {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            .laptop-screen {
+                position: absolute;
+                top: 28.5%;
+                left: calc(15% + 60px);
+                width: calc(70% - 120px);
+                height: 41%;
+                overflow: hidden;
+                border-radius: 5px;
+            }
+            .laptop-screen .carousel-inner,
+            .laptop-screen .carousel-item {
+                height: 100%;
+            }
+            .laptop-screen .carousel-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            /* Carousel ok kontrolleri - Laptopun dışına */
+            .laptop-wrapper .carousel-control-prev,
+            .laptop-wrapper .carousel-control-next {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 50px;
+                height: 50px;
+                background-color: rgba(255, 255, 255, 0.9);
+                border-radius: 50%;
+                opacity: 1;
+                z-index: 10;
+            }
+            .laptop-wrapper .carousel-control-prev {
+                left: 0;
+            }
+            .laptop-wrapper .carousel-control-next {
+                right: 0;
+            }
+            .laptop-wrapper .carousel-control-prev-icon,
+            .laptop-wrapper .carousel-control-next-icon {
+                filter: invert(1);
+            }
+            .laptop-wrapper .carousel-control-prev:hover,
+            .laptop-wrapper .carousel-control-next:hover {
+                background-color: rgba(255, 255, 255, 1);
+            }
+            /* Carousel indicators'ı gizle */
+            .laptop-screen .carousel-indicators {
+                display: none;
+            }
+            /* Parallax Section Styles */
+            .parallax-wrapper,
+            .parallax-content {
+                position: relative;
+                width: 100%;
+                z-index: 1;
+            }
+            .parallax-content {
+                overflow-x: hidden;
+            }
+            .parallax-content .parallax-section {
+                width: 100%;
+                height: 100vh;
+            }
+            .parallax-content .parallax-section.hero {
+                background-image: url(https://images.unsplash.com/photo-1589848315097-ba7b903cc1cc?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            .parallax-image-container {
+                width: 100%;
+                height: 100vh;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 2;
+                perspective: 500px;
+                overflow: hidden;
+            }
+            .parallax-image-container img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center center;
+            }
+            /* Features Section Styles */
+            .features-section {
+                padding: 80px 0;
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                position: relative;
+                overflow: hidden;
+            }
+            .features-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-image: 
+                    radial-gradient(circle at 20% 50%, rgba(100, 161, 157, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(100, 161, 157, 0.1) 0%, transparent 50%);
+                pointer-events: none;
+            }
+            .features-section .card {
+                background: rgba(255, 255, 255, 0.05) !important;
+                backdrop-filter: blur(10px);
+                border-radius: 15px;
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .features-section .card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 10px 30px rgba(100, 161, 157, 0.3);
+                border-color: rgba(100, 161, 157, 0.5);
+            }
+            .features-section .card-body {
+                padding: 2rem;
+            }
+            .features-section .fa-microchip,
+            .features-section .fa-brain,
+            .features-section .fa-chart-line,
+            .features-section .fa-mobile-alt {
+                color: #64a19d;
+                margin-bottom: 1rem;
+            }
+            .features-section h4 {
+                font-size: 1.1rem;
+                font-weight: 600;
+                letter-spacing: 1px;
+                margin-bottom: 1rem;
+            }
+            .features-section p {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+        </style>
+    </head>
+    <body id="page-top">
+        <!-- Preloader -->
+        <div id="loader-wrapper">
+            <div class="sk-fold">
+                <div class="sk-fold-cube"></div>
+                <div class="sk-fold-cube"></div>
+                <div class="sk-fold-cube"></div>
+                <div class="sk-fold-cube"></div>
+            </div>
+        </div>
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="#page-top">CEMAL</a>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#about">Hakkımızda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projelerimiz</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#signup">İletişim</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+                <div class="d-flex justify-content-center">
+                    <div class="text-center">
+                        <h1 class="mx-auto my-0 text-uppercase">BORAN</h1>
+                        <h2 class="text-white-50 mx-auto mt-2 mb-5">A free, responsive, one page Bootstrap theme created by Start Bootstrap.</h2>
+                        <a class="btn btn-primary" href="#about">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- About-->
+        <section class="about-section text-center" id="about">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-white mb-4">Built with Bootstrap 5</h2>
+                        <p class="text-white-50">
+                            Grayscale is a free Bootstrap theme created by Start Bootstrap. It can be yours right now, simply download the template on
+                            <a href="https://startbootstrap.com/theme/grayscale/">the preview page.</a>
+                            The theme is open source, and you can use it for any purpose, personal or commercial.
+                        </p>
+                    </div>
+                </div>
+                <img class="img-fluid" src="assets/img/ipad.png" alt="..." />
+            </div>
+        </section>
+        <!-- Features Section -->
+        <section class="features-section bg-black py-5">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5">
+                    <!-- Feature 1: PLC Entegrasyonu -->
+                    <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                        <div class="card h-100 bg-dark border-0 text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-microchip fa-3x text-primary"></i>
+                                </div>
+                                <h4 class="text-white mb-3">PLC ENTEGRESYONU</h4>
+                                <p class="text-white-50 mb-0">Tüm markalar(Siemens, ABB vb) tam uyum</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feature 2: LLM Agent -->
+                    <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                        <div class="card h-100 bg-dark border-0 text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-brain fa-3x text-primary"></i>
+                                </div>
+                                <h4 class="text-white mb-3">LLM AGENT</h4>
+                                <p class="text-white-50 mb-0">Farklı dillerde (İngilizce, Çince, Almanca...) karar verme süreçlerini destekleren yapay zeka ajanları</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feature 3: ThingsBoard Dashboard -->
+                    <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                        <div class="card h-100 bg-dark border-0 text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-chart-line fa-3x text-primary"></i>
+                                </div>
+                                <h4 class="text-white mb-3">THİNGSBOARD DASHBOARD</h4>
+                                <p class="text-white-50 mb-0">Profesyonel, gerçek zamanlı izleme paneli</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Feature 4: Platform Bağımsız -->
+                    <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                        <div class="card h-100 bg-dark border-0 text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                                </div>
+                                <h4 class="text-white mb-3">PLATFORM BAĞIMSIZ</h4>
+                                <p class="text-white-50 mb-0">Web, tablet ve mobilden 7/24 erişim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Projects - Laptop Section-->
+        <section class="projects-section bg-gray" id="projects">
+            <div class="container px-4 px-lg-5">
+                <!-- Laptop Slider Header -->
+                <div class="laptop-header text-center">
+                    <h2 class="text-white mb-0">Built with Bootstrap 5</h2>
+                    <p class="laptop-subtitle">Modern ve kullanici dostu arayüzler ile geliştirdiğimiz projeleri keşfedin</p>
+                </div>
+                <!-- Laptop Slider -->
+                <div class="laptop-wrapper mb-0">
+                    <img src="assets/img/laptop-frame.png" alt="Laptop Frame" class="laptop-frame">
+                    <div id="laptopCarousel" class="carousel slide laptop-screen" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="assets/img/dashboard-2.jpg" class="d-block w-100" alt="Dashboard 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/dashboard-3.jpg" class="d-block w-100" alt="Dashboard 3">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carousel kontrolleri laptopun dışında -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#laptopCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#laptopCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                <!-- Featured Project Content -->
+                <div class="row gx-0 mb-5 align-items-center justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="featured-project-content text-center">
+                            <!-- Carousel Indicators -->
+                            <div class="project-indicators mb-4">
+                                <span class="indicator active"></span>
+                                <span class="indicator"></span>
+                            </div>
+                            <!-- Project Description -->
+                            <p class="text-white-50 featured-description">
+                                Modern ve kullanıcı dostu arayüzlerimiz ile işletmenizin dijital dönüşümünü hızlandırıyoruz. 
+                                Platform bağımsız çözümlerimiz sayesinde tüm cihazlarınızda sorunsuz çalışan, 
+                                ölçeklenebilir ve güvenli sistemler geliştiriyoruz. Her proje için özel tasarlanmış dashboard'lar, 
+                                gelişmiş analitik araçlar ve gerçek zamanlı veri görselleştirme özellikleri sunuyoruz.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Projects - Details Section-->
+        <section class="projects-details-section bg-black">
+            <div class="container px-4 px-lg-5">
+                <!-- Featured Project Row-->
+                <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
+                    <div class="col-xl-8 col-lg-7"><img class="img-fluid mb-3 mb-lg-0" src="assets/img/bg-masthead.jpg" alt="..." /></div>
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="featured-text text-center text-lg-left">
+                            <h4 class="text-white">Shoreline</h4>
+                            <p class="text-white-50 mb-0">Grayscale is open source and MIT licensed. This means you can use it for any project - even commercial projects! Download it, customize it, and publish your website!</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project One Row-->
+                <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
+                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/demo-image-01.jpg" alt="..." /></div>
+                    <div class="col-lg-6">
+                        <div class="bg-black text-center h-100 project">
+                            <div class="d-flex h-100">
+                                <div class="project-text w-100 my-auto text-center text-lg-left">
+                                    <h4 class="text-white">Misty</h4>
+                                    <p class="mb-0 text-white-50">An example of where you can put an image of a project, or anything else, along with a description.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Two Row-->
+                <div class="row gx-0 justify-content-center">
+                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/demo-image-02.jpg" alt="..." /></div>
+                    <div class="col-lg-6 order-lg-first">
+                        <div class="bg-black text-center h-100 project">
+                            <div class="d-flex h-100">
+                                <div class="project-text w-100 my-auto text-center text-lg-right">
+                                    <h4 class="text-white">Mountains</h4>
+                                    <p class="mb-0 text-white-50">Another example of a project with its respective description. These sections work well responsively as well!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Signup-->
+        <section class="signup-section" id="signup">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-10 col-lg-8 mx-auto text-center">
+                        <i class="far fa-paper-plane fa-2x mb-2 text-white"></i>
+                        <h2 class="text-white mb-5">Subscribe to receive updates!</h2>
+                        <!-- * * * * * * * * * * * * * * *-->
+                        <!-- * * SB Forms Contact Form * *-->
+                        <!-- * * * * * * * * * * * * * * *-->
+                        <!-- This form is pre-integrated with SB Forms.-->
+                        <!-- To make this form functional, sign up at-->
+                        <!-- https://startbootstrap.com/solution/contact-forms-->
+                        <!-- to get an API token!-->
+                        <form class="form-signup" id="contactForm" data-sb-form-api-token="API_TOKEN">
+                            <!-- Email address input-->
+                            <div class="row input-group-newsletter">
+                                <div class="col"><input class="form-control" id="emailAddress" type="email" placeholder="Enter email address..." aria-label="Enter email address..." data-sb-validations="required,email" /></div>
+                                <div class="col-auto"><button class="btn btn-primary disabled" id="submitButton" type="submit">Notify Me!</button></div>
+                            </div>
+                            <div class="invalid-feedback mt-2" data-sb-feedback="emailAddress:required">An email is required.</div>
+                            <div class="invalid-feedback mt-2" data-sb-feedback="emailAddress:email">Email is not valid.</div>
+                            <!-- Submit success message-->
+                            <!---->
+                            <!-- This is what your users will see when the form-->
+                            <!-- has successfully submitted-->
+                            <div class="d-none" id="submitSuccessMessage">
+                                <div class="text-center mb-3 mt-2 text-white">
+                                    <div class="fw-bolder">Form submission successful!</div>
+                                    To activate this form, sign up at
+                                    <br />
+                                    <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
+                                </div>
+                            </div>
+                            <!-- Submit error message-->
+                            <!---->
+                            <!-- This is what your users will see when there is-->
+                            <!-- an error submitting the form-->
+                            <div class="d-none" id="submitErrorMessage"><div class="text-center text-danger mb-3 mt-2">Error sending message!</div></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact-->
+        <section class="contact-section bg-black">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marked-alt text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Address</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50">İstanbul, Türkiye</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-envelope text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Email</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50"><a href="#!">hello@baran.com</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-mobile-alt text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Phone</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50">+90 555 881 52 19</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="social d-flex justify-content-center">
+                    <a class="mx-2" href="#!"><i class="fab fa-twitter"></i></a>
+                    <a class="mx-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                    <a class="mx-2" href="#!"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </section>
+        <!-- Parallax Section -->
+        <div class="parallax-wrapper">
+            <div class="parallax-content">
+                <section class="parallax-section hero"></section>
+            </div>
+            <div class="parallax-image-container">
+                <img src="https://assets-global.website-files.com/63ec206c5542613e2e5aa784/643312a6bc4ac122fc4e3afa_main%20home.webp" alt="Parallax Image">
+            </div>
+        </div>
+        <!-- Footer-->
+        <footer class="footer bg-black small text-center text-white-50"><div class="container px-4 px-lg-5">Copyright &copy; Your Website 2023</div></footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- GSAP -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <!-- * *                               SB Forms JS                               * *-->
+        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <!-- Preloader Script -->
+        <script>
+            // Body'yi scroll edilemez yap (içerik görünmesin)
+            document.body.style.overflow = 'hidden';
+            const startTime = Date.now();
+            
+            window.addEventListener('load', function() {
+                const loader = document.getElementById('loader-wrapper');
+                const minDisplayTime = 2500; // 2.5 saniye minimum gösterim süresi
+                
+                // Sayfa yüklenme süresi
+                const elapsedTime = Date.now() - startTime;
+                const remainingTime = Math.max(0, minDisplayTime - elapsedTime);
+                
+                setTimeout(function() {
+                    loader.classList.add('fade-out');
+                    setTimeout(function() {
+                        loader.style.display = 'none';
+                        document.body.style.overflow = ''; // Body scroll'u tekrar aç
+                    }, 500); // Fade-out animasyonu süresi
+                }, remainingTime);
+            });
+            
+            // Yedek mekanizma: 5 saniye sonra her halükarda kapat
+            setTimeout(function() {
+                const loader = document.getElementById('loader-wrapper');
+                if (loader && loader.style.display !== 'none') {
+                    loader.classList.add('fade-out');
+                    setTimeout(function() {
+                        loader.style.display = 'none';
+                        document.body.style.overflow = '';
+                    }, 500);
+                }
+            }, 5000);
+        </script>
+        <!-- Carousel Indicators Sync Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const carousel = document.getElementById('laptopCarousel');
+                const indicators = document.querySelectorAll('.indicator');
+                
+                if (carousel && indicators.length > 0) {
+                    // Carousel slide event'ini dinle
+                    carousel.addEventListener('slide.bs.carousel', function(e) {
+                        // Tüm indicator'lardan active class'ını kaldır
+                        indicators.forEach(ind => ind.classList.remove('active'));
+                        // Yeni slide'ın index'ine göre indicator'ı aktif yap
+                        if (indicators[e.to]) {
+                            indicators[e.to].classList.add('active');
+                        }
+                    });
+                    
+                    // Indicator'lara tıklama fonksiyonu ekle
+                    indicators.forEach((indicator, index) => {
+                        indicator.addEventListener('click', function() {
+                            const bsCarousel = new bootstrap.Carousel(carousel);
+                            bsCarousel.to(index);
+                        });
+                    });
+                }
+            });
+        </script>
+        <!-- Parallax Animation Script -->
+        <script>
+            gsap.registerPlugin(ScrollTrigger);
+
+            window.addEventListener("load", () => {
+                gsap
+                    .timeline({
+                        scrollTrigger: {
+                            trigger: ".parallax-wrapper",
+                            start: "top top",
+                            end: "+=150%",
+                            pin: true,
+                            scrub: true
+                        }
+                    })
+                    .to(".parallax-image-container img", {
+                        scale: 2,
+                        z: 350,
+                        transformOrigin: "center center",
+                        ease: "power1.inOut"
+                    })
+                    .to(
+                        ".parallax-section.hero",
+                        {
+                            scale: 1.1,
+                            transformOrigin: "center center",
+                            ease: "power1.inOut"
+                        },
+                        "<"
+                    );
+            });
+        </script>
+    </body>
+</html>

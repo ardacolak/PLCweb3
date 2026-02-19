@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Indust.One Blog - Endüstriyel IoT, Yapay Zeka ve Akıllı Fabrika Çözümleri Hakkında Yazılar">
+    <title>Blog Post | Indust.One</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0A',
+                        secondary: '#1A1A1A',
+                        cta: '#2B66BE',
+                        dark: '#000000',
+                        accent: '#2B66BE',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Poppins + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Navbar */
+        .navbar-float {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Hero Image Overlay */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B66BE;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e4a8a;
+        }
+    </style>
+    </head>
+<body class="bg-white text-gray-900 antialiased">
+    
+    <!-- Navbar -->
+    <nav class="fixed top-4 left-4 right-4 z-50 navbar-float bg-black/95 rounded-2xl border border-cta/40 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl font-heading font-bold text-white hover:text-cta transition-colors cursor-pointer flex items-center gap-2">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-cta"></i>
+                    Indust.One
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">İletişim</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-cta hover:bg-cta/90 text-white px-5 py-2.5 rounded-xl font-medium transition-all cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Demo Talep Et
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-cta/30 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer">İletişim</a>
+                    <a href="index.html#contact" class="inline-flex items-center justify-center gap-2 bg-cta text-white px-5 py-2.5 rounded-xl font-medium cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Demo Talep Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section with Image -->
+    <header class="relative h-[500px] mt-24 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="assets/img/blog-template-hero.avif" alt="Blog Post Hero" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 h-full flex items-center justify-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-4">
+                    Man must explore, and this is exploration at its greatest
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-6">
+                    Problems look mighty small from 150 miles up
+                </p>
+                <p class="text-sm text-gray-300">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2023-09-24">September 24, 2023</time>
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <article class="prose prose-lg max-w-none">
+            <!-- Content Paragraphs -->
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Never in all their history have men been able truly to conceive of the world as one: a single sphere, a globe, having the qualities of a globe, a round earth in which all the directions eventually meet, in which there is no center because every point, or none, is center — an equal earth which all men occupy as equals. The airman's earth, if free men make it, will be truly round: a globe in practice, not in theory.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Science cuts two ways, of course; its products can be used for both good and evil. But there's no turning back from science. The early warnings about technological dangers also come from science.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-8">
+                What was most significant about the lunar voyage was not that man set foot on the Moon but that they set eye on the earth.
+            </p>
+            
+            <!-- Subheading -->
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">
+                The Final Frontier
+            </h2>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                A Chinese tale tells of some men sent to harm a young girl who, upon seeing her beauty, become her protectors rather than her violators. That's how I felt seeing the Earth for the first time. I could not help but love and cherish her.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-8">
+                For those who have seen the Earth from space, and for the hundreds and perhaps thousands more who will, the experience most certainly changes your perspective. The things that we share in our world are far more valuable than those which divide us.
+            </p>
+            
+            <!-- Subheading -->
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">
+                Reaching for the Stars
+            </h2>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                As we got further and further away, it [the Earth] diminished in size. Finally it shrank to the size of a marble, the most beautiful you can imagine. That beautiful, warm, living object looked so fragile, so delicate, that if you touched it with a finger it would crumble and fall apart. Seeing this has to change a man.
+            </p>
+            
+            <!-- Image with Caption -->
+            <figure class="my-8">
+                <img src="assets/img/blog-template-content.avif" alt="Space Exploration" class="w-full h-auto rounded-lg shadow-lg">
+                <figcaption class="text-sm text-gray-500 mt-4 text-center italic">
+                    To go places and do things that have never been done before—that's what living is all about.
+                </figcaption>
+            </figure>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Space, the final frontier. These are the voyages of the Starship Enterprise. Its five-year mission: to explore strange new worlds, to seek out new life and new civilizations, to boldly go where no man has gone before.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-8">
+                As I stand out here in the wonders of the unknown at Hadley, I sort of realize there's a fundamental truth to our nature, Man must explore, and this is exploration at its greatest.
+            </p>
+            
+            <!-- Attribution -->
+            <p class="text-sm text-gray-500 italic mt-12 pt-8 border-t border-gray-200">
+                Placeholder text by Space Ipsum • Images by NASA on The Commons
+            </p>
+        </article>
+        
+        <!-- Back to Blog Link -->
+        <div class="mt-12 pt-8 border-t border-gray-200">
+            <a href="blog.html" class="inline-flex items-center gap-2 text-cta hover:text-cta/80 font-medium transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Blog'a Dön</span>
+            </a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center gap-6">
+                <!-- Social Media Icons -->
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/industaiq/" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@Indust.One" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                    </a>
+                </div>
+                
+                <!-- Copyright -->
+                <p class="text-gray-400 text-sm">
+                    Copyright &copy; Indust.One 2026. Tüm hakları saklıdır.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                // Animate hamburger to X
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                lucide.createIcons();
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const navbar = document.querySelector('nav');
+                    const navbarHeight = navbar ? navbar.offsetHeight + 20 : 100;
+                    const targetPosition = target.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        if (icon) {
+                            icon.setAttribute('data-lucide', 'menu');
+                            lucide.createIcons();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    </body>
+</html>

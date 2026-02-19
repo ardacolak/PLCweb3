@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Indust.One - Endüstriyel IoT ve Yapay Zeka ile Akıllı Fabrika Çözümleri. PLC entegrasyonu, ThingsBoard dashboard ve LLM agent kontrolü.">
+    <title>Indust.One | Akıllı Fabrika Yönetim Sistemi</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0A',
+                        secondary: '#1A1A1A',
+                        cta: '#2B66BE',
+                        dark: '#000000',
+                        accent: '#2B66BE',
+                        red: '#2B66BE',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Poppins + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- SpinKit CSS (Preloader) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/spinkit/2.0.1/spinkit.min.css">
+
+    <!-- AOS - Animate On Scroll -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Preloader */
+        #loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #2B66BE 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #loader-wrapper.fade-out {
+            opacity: 0;
+        }
+
+        .sk-fold {
+            --sk-color: #2B66BE;
+        }
+
+        /* Floating Navbar */
+        .navbar-float {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Navbar açık section üzerindeyken koyu tema */
+        #main-nav.nav-light {
+            background: rgba(255,255,255,0.88) !important;
+            border-color: rgba(0,0,0,0.10) !important;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08) !important;
+        }
+        #main-nav.nav-light a,
+        #main-nav.nav-light button {
+            color: #0f172a !important;
+        }
+        #main-nav.nav-light a:hover {
+            color: #2B66BE !important;
+        }
+        #main-nav.nav-light .text-white {
+            color: #0f172a !important;
+        }
+
+        /* Laptop Slider */
+        .laptop-wrapper {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .mockup-stage {
+            position: relative;
+        }
+
+        .mockup-slide {
+            width: 100%;
+            display: block;
+            will-change: opacity;
+        }
+
+        .mockup-slide.overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+        }
+
+        /* Smooth scroll offset for fixed navbar */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id]:not(#hero) {
+            scroll-margin-top: 120px;
+        }
+
+        /* Sayfa yüklendiğinde scroll pozisyonunu en üste sabitle */
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #2B66BE 0%, #4B7DD6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card Hover Effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Project Indicators */
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.4);
+        }
+        
+        .indicator.active {
+            background-color: #ffffff;
+            transform: scale(1.5);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.9), 0 0 16px rgba(56, 189, 248, 0.7);
+        }
+
+        /* Glowing Button Effect */
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .glow-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Text Gradient Animation */
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .gradient-animate {
+            color: #FFFFFF;
+            -webkit-text-fill-color: #FFFFFF;
+            background: none;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: none;
+        }
+
+        /* Flow Particle Glow */
+        .flow-particle {
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        /* Pulse Line Animation */
+        @keyframes pulse-line-anim {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .pulse-line {
+            animation: none;
+        }
+
+        /* Flow Node Hover */
+        .flow-node {
+            transition: all 0.3s ease;
+        }
+
+        .flow-node:hover {
+            z-index: 30;
+        }
+
+        /* System Flow Center Pulse */
+        @keyframes center-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(43, 102, 190, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 30px rgba(43, 102, 190, 0);
+            }
+        }
+
+        .pulse-ring {
+            position: relative;
+            animation: none;
+        }
+
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: inherit;
+            animation: none;
+            z-index: -1;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(43, 102, 190, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(43, 102, 190, 0.1);
+        }
+
+        /* Swiper Custom Styles */
+        .swiper-pagination-bullet {
+            background: rgba(43, 102, 190, 0.3) !important;
+            opacity: 1 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #2B66BE !important;
+            transform: scale(1.3);
+        }
+
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            transition: transform 0.3s ease;
+        }
+
+        /* Navbar Scroll Effect (arka plana uyumlu, lacivertsiz) */
+        .navbar-scrolled {
+            background: rgba(10, 10, 10, 0.85) !important;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* Text Reveal Animation */
+        .text-reveal {
+            overflow: hidden;
+        }
+
+        .text-reveal span {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .text-reveal.revealed span {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Tilt Card Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Smooth Image Hover */
+        .img-zoom {
+            overflow: hidden;
+        }
+
+        .img-zoom img {
+            transition: transform 0.5s ease;
+        }
+
+        .img-zoom:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #a55e4c;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c77d63;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: #2563EB;
+            color: white;
+        }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #a55e4c, #c77d63, #d48b72);
+            z-index: 10000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(43, 102, 190, 0.6);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(43, 102, 190, 0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            min-width: 300px;
+            box-shadow: 0 10px 40px rgba(43, 102, 190, 0.2);
+            z-index: 10000;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #10B981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #EF4444;
+        }
+
+        /* Cookie Consent Banner */
+        #cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.98);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(43, 102, 190, 0.3);
+            padding: 20px;
+            z-index: 10000;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #cookie-consent.show {
+            transform: translateY(0);
+        }
+
+        /* Features Marquee */
+        @keyframes marquee-up {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
+        .features-marquee-track {
+            animation: marquee-up 16s linear infinite;
+        }
+        .features-marquee-wrapper:hover .features-marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid rgba(43, 102, 190, 0.2);
+        }
+
+        .faq-question {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: #2B66BE;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 16px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* About: Container scroll animation (vanilla, no React) */
+        #about-scroll-card {
+            box-shadow: 0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003;
+            transform-style: preserve-3d;
+        }
+
+        /* Glassmorphism Hero Section */
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes hero-marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .hero-animate-fade-in {
+            animation: fadeSlideIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hero-delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .hero-delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .hero-delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .hero-delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .hero-delay-500 {
+            animation-delay: 0.5s;
+        }
+
+        .hero-marquee-track {
+            animation: hero-marquee 40s linear infinite;
+        }
+
+        /* Highlight card (Akıllı Fabrika kartları) */
+        .highlight-card {
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .highlight-card:hover {
+            transform: scale(1.02) rotate(-1deg);
+            box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Aurora Background (About bölümü) */
+        @keyframes aurora-bg {
+            from {
+                background-position: 50% 50%, 50% 50%;
+            }
+
+            to {
+                background-position: 350% 50%, 350% 50%;
+            }
+        }
+
+        .aurora-bg {
+            --aurora-white: #000;
+            --aurora-transparent: transparent;
+            --aurora-1: #3b82f6;
+            --aurora-2: #818cf8;
+            --aurora-3: #93c5fd;
+            --aurora-4: #c4b5fd;
+            --aurora-5: #60a5fa;
+            position: absolute;
+            inset: -10px;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.5;
+            will-change: transform;
+            background-image:
+                repeating-linear-gradient(100deg, var(--aurora-white) 0%, var(--aurora-white) 7%, var(--aurora-transparent) 10%, var(--aurora-transparent) 12%, var(--aurora-white) 16%),
+                repeating-linear-gradient(100deg, var(--aurora-1) 10%, var(--aurora-2) 15%, var(--aurora-3) 20%, var(--aurora-4) 25%, var(--aurora-5) 30%);
+            background-size: 300% 200%, 200% 100%;
+            background-position: 50% 50%, 50% 50%;
+            filter: blur(10px);
+            -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, black 15%, transparent 65%);
+            mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, black 15%, transparent 65%);
+        }
+
+        .aurora-bg::after {
+            display: none;
+        }
+
+        /* Hareketli öğeleri kapat */
+        .animate-ping,
+        .animate-bounce {
+            animation: none;
+        }
+
+        #particles-about,
+        #particles-projects,
+        #particles-video {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Bölüm geçişleri: kapalı */
+        .section-soft-top::before,
+        .section-soft-bottom::after {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white antialiased">
+
+    <!-- Preloader -->
+    <div id="loader-wrapper">
+        <div class="sk-fold">
+            <div class="sk-fold-cube"></div>
+            <div class="sk-fold-cube"></div>
+            <div class="sk-fold-cube"></div>
+            <div class="sk-fold-cube"></div>
+        </div>
+    </div>
+
+    <!-- Navbar (arka plan fotoğrafına uyumlu, lacivertsiz cam menü) -->
+    <nav id="main-nav"
+        class="fixed top-4 left-4 right-4 z-50 navbar-float rounded-2xl border border-white/10 bg-white/5 shadow-xl backdrop-blur-xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#"
+                    class="text-2xl font-heading font-bold text-white hover:text-zinc-200 transition-colors cursor-pointer flex items-center gap-2">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-white"></i>
+                    Indust.One
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer font-medium">Hakkımızda</a>
+                    <a href="#projects"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer font-medium">Özellikler</a>
+                    <a href="#faq"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer font-medium">SSS</a>
+                    <a href="blog.html"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer font-medium">Blog</a>
+                    <a href="#contact"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer font-medium">İletişim</a>
+                </div>
+
+                <!-- CTA Button (hero ile uyumlu beyaz buton) -->
+                <a href="#contact"
+                    class="hidden md:inline-flex items-center gap-2 bg-white hover:bg-zinc-200 text-zinc-950 px-5 py-2.5 rounded-xl font-semibold transition-all cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Demo Talep Et
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#about"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer">Hakkımızda</a>
+                    <a href="#projects"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer">Özellikler</a>
+                    <a href="#faq" class="text-white/90 hover:text-white transition-colors cursor-pointer">SSS</a>
+                    <a href="blog.html" class="text-white/90 hover:text-white transition-colors cursor-pointer">Blog</a>
+                    <a href="#contact"
+                        class="text-white/90 hover:text-white transition-colors cursor-pointer">İletişim</a>
+                    <a href="#contact"
+                        class="inline-flex items-center justify-center gap-2 bg-white text-zinc-950 px-5 py-2.5 rounded-xl font-semibold cursor-pointer hover:bg-zinc-200 transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Demo Talep Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Glassmorphism Trust Hero) -->
+    <section id="hero"
+        class="relative w-full bg-zinc-950 text-white overflow-hidden font-sans min-h-screen flex flex-col pt-8 section-soft-bottom">
+        <!-- Background Image: Endüstriyel / Akıllı Fabrika - 4K (Gradient Mask) -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40"
+            style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=3840&q=90'); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent); mask-image: linear-gradient(180deg, transparent, black 0%, black 70%, transparent);">
+        </div>
+
+        <div
+            class="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-12 sm:px-6 md:pt-16 md:pb-20 lg:px-8 flex-1 flex items-center">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 items-start w-full">
+
+                <!-- Left Column -->
+                <div class="lg:col-span-7 flex flex-col justify-center space-y-8 pt-8">
+                    <!-- Badge -->
+                    <div class="hero-animate-fade-in hero-delay-100">
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/10">
+                            <span
+                                class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                                Endüstri 4.0 · Yapay Zeka Destekli
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cta"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Heading -->
+                    <h1 class="hero-animate-fade-in hero-delay-200 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.9] font-heading"
+                        style="-webkit-mask-image: linear-gradient(180deg, black 0%, black 80%, transparent 100%); mask-image: linear-gradient(180deg, black 0%, black 80%, transparent 100%);">
+                        Fabrikanızı<br />
+                        <span class="bg-gradient-to-br from-white via-white to-cta bg-clip-text text-transparent">Yapay
+                            Zeka ile</span><br />
+                        Yönetin
+                    </h1>
+
+                    <!-- Description -->
+                    <p
+                        class="hero-animate-fade-in hero-delay-300 max-w-xl text-lg text-zinc-400 leading-relaxed font-body">
+                        PLC entegrasyonu, ThingsBoard dashboard ve LLM agent modelleri ile makinelerinizi gerçek zamanlı
+                        izleyin, analiz edin ve uzaktan kontrol edin.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="hero-animate-fade-in hero-delay-400 flex flex-col sm:flex-row gap-4">
+                        <a href="#projects"
+                            class="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-zinc-950 transition-all hover:scale-[1.02] hover:bg-zinc-200 active:scale-[0.98]">
+                            Dashboard İncele
+                            <i data-lucide="arrow-right"
+                                class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#features"
+                            class="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10 hover:border-white/20">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Özellikler
+                        </a>
+                        <a href="#video"
+                            class="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10 hover:border-white/20">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            Videoyu İzle
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="lg:col-span-5 space-y-6 lg:mt-12">
+                    <!-- Stats Card -->
+                    <div
+                        class="hero-animate-fade-in hero-delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-2xl">
+                        <div
+                            class="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-white/5 blur-3xl pointer-events-none">
+                        </div>
+                        <div class="relative z-10">
+                            <!-- Çözüm Ortaklarımız (başlık + logo) -->
+                            <div class="mb-6 flex flex-col items-center text-center">
+                                <span class="inline-block text-sm sm:text-base font-semibold tracking-[0.22em] uppercase text-zinc-300 mb-5">
+                                    Çözüm Ortaklarımız
+                                </span>
+                                <div class="flex flex-col items-center">
+                                    <img src="./assets/img/btm-logo.png" alt="BTM İstanbul"
+                                        class="h-32 sm:h-36 max-w-full object-contain drop-shadow-[0_18px_48px_rgba(0,0,0,0.55)]" />
+                                    <div class="mt-3 flex flex-col leading-tight">
+                                        <span class="text-base font-semibold text-white">BTM İstanbul desteğiyle...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="h-px w-full bg-white/10 mb-6"></div>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div
+                                    class="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
+                                    <span class="text-xl font-bold text-white sm:text-2xl">7/24</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-wider text-zinc-500 font-medium sm:text-xs">İzleme</span>
+                                </div>
+                                <div class="w-px h-full bg-white/10 mx-auto"></div>
+                                <div
+                                    class="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
+                                    <span class="text-xl font-bold text-white sm:text-2xl">LLM</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-wider text-zinc-500 font-medium sm:text-xs">Agent</span>
+                                </div>
+                                <div class="w-px h-full bg-white/10 mx-auto"></div>
+                                <div
+                                    class="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
+                                    <span class="text-xl font-bold text-white sm:text-2xl">PLC</span>
+                                    <span
+                                        class="text-[10px] uppercase tracking-wider text-zinc-500 font-medium sm:text-xs">Uyumlu</span>
+                                </div>
+                            </div>
+                            <div class="mt-8 flex flex-wrap gap-2">
+                                <div
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
+                                    <span class="relative flex h-2 w-2">
+                                        <span
+                                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                    </span>
+                                    AKTİF
+                                </div>
+                                <div
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
+                                    <i data-lucide="shield-check" class="w-3 h-3 text-cta"></i>
+                                    ENDÜSTRİ 4.0
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marquee Card: Indust.One Teknolojileri -->
+                    <div
+                        class="hero-animate-fade-in hero-delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 py-8 backdrop-blur-xl">
+                        <h3 class="mb-6 px-8 text-sm font-medium text-zinc-400">Indust.One ile Entegre Teknolojiler</h3>
+                        <div class="relative flex overflow-hidden"
+                            style="-webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent); mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);">
+                            <div class="hero-marquee-track flex gap-12 whitespace-nowrap px-4">
+                                <!-- Set 1 -->
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="cpu" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">PLC Entegrasyonu</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="layout-dashboard" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">ThingsBoard</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="brain" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">LLM Agent</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="wifi" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">IoT Platform</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="factory" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Akıllı Fabrika</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="activity" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Gerçek Zamanlı</span>
+                                </div>
+                                <!-- Set 2 -->
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="cpu" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">PLC Entegrasyonu</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="layout-dashboard" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">ThingsBoard</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="brain" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">LLM Agent</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="wifi" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">IoT Platform</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="factory" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Akıllı Fabrika</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="activity" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Gerçek Zamanlı</span>
+                                </div>
+                                <!-- Set 3 -->
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="cpu" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">PLC Entegrasyonu</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="layout-dashboard" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">ThingsBoard</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="brain" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">LLM Agent</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="wifi" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">IoT Platform</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="factory" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Akıllı Fabrika</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 opacity-50 hover:opacity-100 grayscale hover:grayscale-0 transition-all cursor-default">
+                                    <i data-lucide="activity" class="h-6 w-6 text-white flex-shrink-0"></i><span
+                                        class="text-lg font-bold text-white tracking-tight">Gerçek Zamanlı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce z-10">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-cta/60"></i>
+        </div>
+    </section>
+
+    <!-- About Section: ContainerScroll-style Tablet + Yazı -->
+    <section id="about"
+        class="relative w-full bg-zinc-950 text-white overflow-hidden font-sans section-soft-bottom section-soft-top">
+
+        <!-- 4K Endüstriyel Arka Plan (mavilik kırılmış) -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-35"
+            style="background-image: url('assets/img/kok2.jpg'); filter: saturate(0.75) contrast(1.05) brightness(0.95); -webkit-mask-image: linear-gradient(180deg, transparent, black 8%, black 80%, transparent); mask-image: linear-gradient(180deg, transparent, black 8%, black 80%, transparent);">
+        </div>
+        <!-- Renksiz overlay: siyah değil, nötr gri -->
+        <div class="absolute inset-0 z-0"
+            style="background: radial-gradient(circle at 20% 10%, rgba(24,24,27,0.62) 0%, rgba(24,24,27,0.78) 55%, rgba(24,24,27,0.86) 100%);">
+        </div>
+        <!-- Glass hissi: beyazımsı blur (renk yok) -->
+        <div class="absolute top-1/4 left-1/5 w-[560px] h-[560px] rounded-full z-0 pointer-events-none"
+            style="background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 62%); filter: blur(90px);">
+        </div>
+        <div class="absolute bottom-1/4 right-1/5 w-[520px] h-[520px] rounded-full z-0 pointer-events-none"
+            style="background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 65%); filter: blur(110px);">
+        </div>
+        <div id="particles-about" class="absolute inset-0 z-0"></div>
+
+        <!-- İki kolon: Sol Tablet + Sağ Yazı -->
+        <div class="relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-32 items-start w-full">
+
+                <!-- SOL KOLON: ContainerScroll-style Tablet -->
+                <div id="about-tablet-col" class="flex flex-col items-center"
+                    style="opacity:0; transition: opacity 0.8s ease; transition-delay: 0.1s;">
+
+                    <div id="about-scroll-container" class="w-full relative" style="perspective: 1000px;">
+
+                        <!-- Başlık (parallax) -->
+                        <div id="about-card-header" class="text-center mb-6 px-4"
+                            style="transform: translateY(0px); transition: transform 0.1s linear;">
+                            <p class="text-sm text-zinc-500 uppercase tracking-widest font-medium mb-2">Canlı Dashboard
+                            </p>
+                            <h3 class="text-2xl sm:text-3xl font-semibold text-white leading-tight">
+                                Gerçek Zamanlı <span class="text-cta">Endüstriyel</span> Kontrol
+                            </h3>
+                        </div>
+
+                        <!-- Card (rotateX + scale) - Sade Tasarım -->
+                        <div id="about-card"
+                            style="transform-origin: top center; transform: rotateX(20deg) scale(1.05); transition: transform 0.1s linear; border-radius: 24px; border: 3px solid rgba(108,108,108,0.6); background: #1c1c1e; padding: 6px; box-shadow: 0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003;">
+
+                            <div style="border-radius: 18px; overflow: hidden; background: #111114;">
+
+                                <!-- Minimal Titlebar -->
+                                <div class="flex items-center justify-between px-4 py-2.5"
+                                    style="background: #1a1a1e; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#ef4444;"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#f59e0b;"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#10b981;"></div>
+                                    </div>
+                                    <span class="text-[10px] font-mono"
+                                        style="color:#3f3f46;">industAIQ.io/dashboard</span>
+                                    <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full"
+                                        style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2);">
+                                        <span class="relative flex h-1.5 w-1.5">
+                                            <span
+                                                class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                                                style="background:#34d399;"></span>
+                                            <span class="relative inline-flex rounded-full h-1.5 w-1.5"
+                                                style="background:#10b981;"></span>
+                                        </span>
+                                        <span class="text-[9px] font-medium" style="color:#34d399;">Canlı</span>
+                                    </div>
+                                </div>
+
+                                <!-- Ana Görsel -->
+                                <div class="relative" style="height: 20rem; overflow: hidden;">
+                                    <img src="assets/img/PLCfoto.jpg" alt="Indust.One Dashboard"
+                                        class="w-full h-full object-cover object-center" draggable="false"
+                                        style="height: 20rem; object-fit: cover; filter: brightness(0.92) saturate(1.1);">
+                                    <div class="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+                                        style="background: linear-gradient(0deg, rgba(17,17,20,0.9) 0%, transparent 100%);">
+                                    </div>
+                                </div>
+
+                                <!-- Alt Stat Şerit -->
+                                <div class="grid grid-cols-3" style="border-top: 1px solid rgba(255,255,255,0.05);">
+                                    <div class="flex flex-col items-center justify-center py-3.5 cursor-default"
+                                        style="border-right: 1px solid rgba(255,255,255,0.05);">
+                                        <span class="text-sm font-bold text-white">7/24</span>
+                                        <span class="text-[9px] uppercase tracking-wider mt-0.5"
+                                            style="color:#52525b;">İzleme</span>
+                                    </div>
+                                    <div class="flex flex-col items-center justify-center py-3.5 cursor-default"
+                                        style="border-right: 1px solid rgba(255,255,255,0.05);">
+                                        <span class="text-sm font-bold text-white">LLM</span>
+                                        <span class="text-[9px] uppercase tracking-wider mt-0.5"
+                                            style="color:#52525b;">Agent</span>
+                                    </div>
+                                    <div class="flex flex-col items-center justify-center py-3.5 cursor-default">
+                                        <span class="text-sm font-bold text-white">PLC</span>
+                                        <span class="text-[9px] uppercase tracking-wider mt-0.5"
+                                            style="color:#52525b;">Uyumlu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /Card -->
+
+                    </div>
+                </div>
+                <!-- /SOL KOLON -->
+
+                <!-- SAĞ KOLON: Yazılar -->
+                <div id="about-text-col" class="flex flex-col justify-center space-y-8 lg:sticky lg:top-32"
+                    style="opacity:0; transform: translateX(70px); transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1);">
+
+                    <!-- Görev 1: Badge büyütüldü (text-sm + px-4 py-2) -->
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md w-fit transition-colors hover:bg-white/10">
+                        <span
+                            class="text-sm font-semibold uppercase tracking-wider text-zinc-200 flex items-center gap-2">
+                            Indust.One Nedir?
+                            <i data-lucide="sparkles" class="w-4 h-4 text-cta"></i>
+                        </span>
+                    </div>
+
+                    <!-- Görev 2: Başlık küçültüldü (text-3xl sm:text-4xl lg:text-5xl) -->
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] font-heading">
+                        Endüstriyel<br />
+                        <span
+                            class="bg-gradient-to-br from-white via-white to-cta bg-clip-text text-transparent">IoT'nin
+                            Yapay</span><br />
+                        Zeka Gücü
+                    </h2>
+
+                    <!-- Görev 3: Yeni açıklama metni -->
+                    <p class="max-w-lg text-base text-zinc-400 leading-relaxed font-body">
+                        Indust.One, sanayi ve fabrika ortamlarındaki makinelerin PLC (Programlanabilir Mantık
+                        Denetleyicisi) üzerinden verilerini toplayarak ThingsBoard platformunda görselleştiren, LLM
+                        (Büyük Dil Modeli) agent'ları ile yapay zeka destekli kontrol sağlayan kapsamlı bir endüstriyel
+                        IoT çözümüdir.
+                    </p>
+
+                    <!-- Özellik pill'leri (korundu) -->
+                    <div class="flex flex-wrap gap-3" id="about-feats-row">
+                        <div class="about-feat-item inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur-sm"
+                            style="opacity:0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease;">
+                            <i data-lucide="cpu" class="w-4 h-4 text-blue-400"></i> PLC Entegrasyonu
+                        </div>
+                        <div class="about-feat-item inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur-sm"
+                            style="opacity:0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay:0.1s;">
+                            <i data-lucide="brain" class="w-4 h-4 text-violet-400"></i> LLM Agent
+                        </div>
+                        <div class="about-feat-item inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur-sm"
+                            style="opacity:0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay:0.2s;">
+                            <i data-lucide="monitor" class="w-4 h-4 text-emerald-400"></i> ThingsBoard
+                        </div>
+                        <div class="about-feat-item inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300 backdrop-blur-sm"
+                            style="opacity:0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay:0.3s;">
+                            <i data-lucide="wifi" class="w-4 h-4 text-amber-400"></i> Uzaktan Erişim
+                        </div>
+                    </div>
+                    <!-- Görev 4: CTA butonlar kaldırıldı -->
+
+                </div>
+                <!-- /SAĞ KOLON -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section: açık gri–beyaz -->
+    <section id="projects" class="relative overflow-hidden bg-zinc-950 section-soft-top section-soft-bottom" style="padding: 0;">
+
+        <!-- Arka Plan Resmi – Hero ile aynı stil -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40"
+            style="background-image: url('assets/img/blog-industry4-hero.avif');
+                   -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 80%, transparent);
+                   mask-image: linear-gradient(180deg, transparent, black 0%, black 80%, transparent);">
+        </div>
+
+        <div style="position:relative; width:100%; display:flex; flex-direction:column; align-items:center; padding:80px 0 80px; overflow:hidden; z-index:1;">
+
+            <!-- Başlık ve açıklama: doğrudan arka plan üzerinde -->
+            <div class="text-center mb-10 px-4" style="max-width:640px; z-index:50;">
+                <span data-aos="fade-up"
+                    class="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-cyan-300 mb-2">Sistem
+                    &amp; Özellikler</span>
+                <h2 data-aos="fade-up" data-aos-delay="100"
+                    class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-2">
+                    Akıllı Fabrika Yönetimi
+                </h2>
+                <p data-aos="fade-up" data-aos-delay="200"
+                    class="text-sm sm:text-base text-zinc-200 max-w-xl mx-auto">
+                    Indust.One ile fabrikanızı Endüstri 4.0 standartlarına taşıyın.
+                </p>
+            </div>
+
+            <!-- İçerik: iki kolon, panel yok (direkt arka plan üzerinde) -->
+            <div class="relative w-full max-w-6xl px-6 z-40">
+                <!-- ===== İKİ SÜTUN: Laptop Sol + Özellikler Sağ ===== -->
+                <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+
+                    <!-- SOL: Laptop Slider -->
+                    <div data-aos="fade-right" class="relative">
+                        <div class="laptop-wrapper" style="max-width:600px;margin:0 auto;">
+                            <div class="mockup-stage">
+                                <img id="mockupImgA" src="assets/img/1.png" alt="Indust.One Dashboard" class="mockup-slide">
+                                <img id="mockupImgB" src="assets/img/1.png" alt="" class="mockup-slide overlay" aria-hidden="true">
+                            </div>
+                            <button id="prevSlide"
+                                class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer hover:scale-110 shadow-lg"
+                                style="background:rgba(15,23,42,0.85);border:1px solid rgba(248,250,252,0.8);backdrop-filter:blur(10px);">
+                                <i data-lucide="chevron-left" class="w-5 h-5 text-white"></i>
+                            </button>
+                            <button id="nextSlide"
+                                class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer hover:scale-110 shadow-lg"
+                                style="background:rgba(15,23,42,0.85);border:1px solid rgba(248,250,252,0.8);backdrop-filter:blur(10px);">
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-white"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-center gap-2 mt-5">
+                            <span class="indicator active" data-slide="0" style="width:9px;height:9px;"></span>
+                            <span class="indicator" data-slide="1" style="width:9px;height:9px;"></span>
+                            <span class="indicator" data-slide="2" style="width:9px;height:9px;"></span>
+                        </div>
+                        <p id="carousel-description"
+                            style="color:#e5e7eb;text-align:center;font-size:0.82rem;max-width:420px;margin:10px auto 0;text-shadow:0 1px 2px rgba(15,23,42,0.9);">
+                            Üretimi anlık izleyin, sorunları hızlı fark edin.<br>
+                            Verileri tek ekranda görün, kolayca takip edin.
+                        </p>
+                    </div>
+
+                    <!-- SAĞ: Özellikler Marquee -->
+                    <div data-aos="fade-left"
+                        class="features-marquee-wrapper relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg"
+                        style="height:420px;padding:18px 16px;">
+
+                        <!-- Top fade (köşelerde siyahlık olmadan, çok hafif) -->
+                        <div class="absolute top-0 left-0 right-0 h-16 z-10 pointer-events-none"
+                            style="background:linear-gradient(to bottom,rgba(15,23,42,0.35) 0%,transparent 100%);"></div>
+                        <!-- Bottom fade -->
+                        <div class="absolute bottom-0 left-0 right-0 h-16 z-10 pointer-events-none"
+                            style="background:linear-gradient(to top,rgba(15,23,42,0.35) 0%,transparent 100%);"></div>
+
+                        <!-- Scrolling track: 6 cards × 2 for seamless loop -->
+                        <div class="features-marquee-track flex flex-col gap-3">
+
+                            <!-- SET 1 -->
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(34,197,94,0.05));border:1px solid rgba(34,197,94,0.2);">
+                                    <i data-lucide="activity" class="w-5 h-5 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Gerçek Zamanlı İzleme</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">Makinelerinizin anlık
+                                        durumunu canlı takip edin. 7/24 kesintisiz veri akışı.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(99,102,241,0.05));border:1px solid rgba(99,102,241,0.2);">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Tahminsel Bakım</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">LLM agent ile arıza
+                                        öncesi tahmin. AI destekli bakım zamanlaması.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.05));border:1px solid rgba(6,182,212,0.2);">
+                                    <i data-lucide="wifi" class="w-5 h-5 text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Uzaktan Kontrol</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">PLC üzerinden uzaktan
+                                        komut. Başlatma, durdurma her yerden erişim.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(251,146,60,0.15),rgba(251,146,60,0.05));border:1px solid rgba(251,146,60,0.2);">
+                                    <i data-lucide="shield-alert" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Akıllı Alarm Sistemi</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">Kritik eşik
+                                        aşıldığında anında bildirim. SMS, e-posta, mobil push.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(244,114,182,0.15),rgba(244,114,182,0.05));border:1px solid rgba(244,114,182,0.2);">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-pink-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Detaylı Raporlama</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">OEE ve duruş analizi
+                                        otomatik. PDF &amp; Excel export desteği.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(168,85,247,0.05));border:1px solid rgba(168,85,247,0.2);">
+                                    <i data-lucide="layout-dashboard" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-sm mb-1"
+                                        style="font-family:'Poppins',sans-serif;">Özelleştirilebilir Dashboard</h4>
+                                    <p style="color:#e5e7eb;font-size:0.8rem;line-height:1.5;margin:0;">ThingsBoard ile
+                                        widget'ları ekleyin. Drag &amp; drop düzenleme.</p>
+                                </div>
+                            </div>
+
+                            <!-- SET 2 (duplicate for seamless loop) -->
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(34,197,94,0.05));border:1px solid rgba(34,197,94,0.2);">
+                                    <i data-lucide="activity" class="w-5 h-5 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Gerçek Zamanlı İzleme</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">Makinelerinizin anlık durumunu canlı takip edin. 7/24 kesintisiz veri akışı.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(99,102,241,0.05));border:1px solid rgba(99,102,241,0.2);">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Tahminsel Bakım</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">LLM agent ile arıza öncesi tahmin. AI destekli bakım zamanlaması.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.05));border:1px solid rgba(6,182,212,0.2);">
+                                    <i data-lucide="wifi" class="w-5 h-5 text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Uzaktan Kontrol</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">PLC üzerinden uzaktan komut. Başlatma, durdurma her yerden erişim.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(251,146,60,0.15),rgba(251,146,60,0.05));border:1px solid rgba(251,146,60,0.2);">
+                                    <i data-lucide="shield-alert" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Akıllı Alarm Sistemi</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">Kritik eşik aşıldığında anında bildirim. SMS, e-posta, mobil push.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-white/10 backdrop-blur-md"
+                                style="border:1px solid rgba(255,255,255,0.10);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(244,114,182,0.15),rgba(244,114,182,0.05));border:1px solid rgba(244,114,182,0.2);">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-pink-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Detaylı Raporlama</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">OEE ve duruş analizi otomatik. PDF & Excel export desteği.</p>
+                                </div>
+                            </div>
+                            <div class="group flex items-start gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5" style="border:1px solid rgba(255,255,255,0.06);">
+                                <div class="flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(168,85,247,0.05));border:1px solid rgba(168,85,247,0.2);">
+                                    <i data-lucide="layout-dashboard" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm mb-1" style="font-family:'Poppins',sans-serif;">Özelleştirilebilir Dashboard</h4>
+                                    <p style="color:#94a3b8;font-size:0.8rem;line-height:1.5;margin:0;">ThingsBoard ile widget'ları ekleyin. Drag & drop düzenleme.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section: ScrollExpandMedia-style -->
+    <section id="video" class="relative overflow-hidden section-soft-top"
+        style="background: #ffffff; min-height: 100vh;">
+
+        <!-- Scroll-Expand Video Container -->
+        <div id="scroll-expand-root" style="overflow-x: hidden;">
+
+            <!-- Full-screen wrapper -->
+            <div id="scroll-expand-section" class="relative flex flex-col items-center justify-start"
+                style="min-height: 100vh;">
+
+                <div class="relative w-full flex flex-col items-center" style="min-height: 100vh;">
+
+                    <!-- Arka Plan Görseli (scroll ile solar) -->
+                    <div id="scroll-bg" class="absolute inset-0 z-0"
+                        style="opacity: 1; transition: opacity 0.1s linear;">
+                        <img src="assets/img/kok1.jpg"
+                            alt="Endüstriyel Arka Plan"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        <div class="absolute inset-0" style="background: rgba(255,255,255,0.04);"></div>
+                    </div>
+
+                    <!-- İçerik kabı -->
+                    <div class="w-full flex flex-col items-center justify-start relative z-10">
+                        <div class="flex flex-col items-center justify-center w-full relative"
+                            style="min-height: 100vh;">
+
+                            <!-- Video Kartı Üstü: Etiket -->
+                            <div id="scroll-video-label" class="absolute z-20 pointer-events-none flex flex-col items-center gap-2"
+                                style="top: 14vh; left: 50%; transform: translateX(-50%); transition: opacity 0.3s ease;">
+                                <h3 style="font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; color: #ffffff; text-align: center; line-height: 1.1; text-shadow: 0 2px 32px rgba(0,0,0,0.35), 0 1px 0 rgba(0,0,0,0.15); font-family: 'Poppins', sans-serif; white-space: nowrap; letter-spacing: -0.02em;">Videomuz</h3>
+                            </div>
+
+                            <!-- Video Kartı (scroll ile genişler) -->
+                            <div id="scroll-media-card" class="absolute z-0" style="width: 340px; height: 420px; max-width: 95vw; max-height: calc(85vh - 88px);
+                                       top: calc(50% + 40px); left: 50%;
+                                       transform: translate(-50%, -50%);
+                                       border-radius: 16px;
+                                       box-shadow: 0px 0px 50px rgba(0,0,0,0.4);
+                                       overflow: hidden;
+                                       transition: width 0.05s linear, height 0.05s linear;">
+
+                                <!-- Video Thumbnail (modal açılır) -->
+                                <div id="video-thumbnail-player" class="group relative cursor-pointer w-full h-full"
+                                    tabindex="0" role="button" aria-label="Videoyu oynat: Indust.One">
+                                    <img id="video-thumbnail-img" src="assets/img/55.png" alt="Indust.One videolu görsel"
+                                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;">
+                                    <!-- Karanlık overlay (scroll ile solar) -->
+                                    <div id="scroll-media-overlay" class="absolute inset-0"
+                                        style="background: rgba(0,0,0,0.35); transition: opacity 0.1s linear;"></div>
+                                    <!-- Play butonu -->
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div id="scroll-play-btn"
+                                            class="flex items-center justify-center rounded-full border border-white/25 transition-all duration-300"
+                                            style="width: 72px; height: 72px; background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);">
+                                            <i data-lucide="play" class="w-9 h-9 fill-white text-white"
+                                                style="margin-left: 4px;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Başlık metinleri (parallax ile dışa kayar) -->
+                            <div class="flex flex-col items-center justify-center text-center gap-3 w-full relative z-10 pointer-events-none"
+                                style="mix-blend-mode: difference;">
+                                <h2 id="scroll-title-1" class="font-bold text-white"
+                                    style="font-size: clamp(2.5rem, 6vw, 4.5rem); transform: translateX(0vw); transition: transform 0.05s linear; line-height: 1.1; text-shadow: 0 2px 20px rgba(0,0,0,0.15); opacity: 0.5;">
+                                    Üretiminizi
+                                </h2>
+                                <h2 id="scroll-title-2" class="font-bold text-center text-white"
+                                    style="font-size: clamp(2.5rem, 6vw, 4.5rem); transform: translateX(0vw); transition: transform 0.05s linear; line-height: 1.1; text-shadow: 0 2px 20px rgba(0,0,0,0.15); opacity: 0.5;">
+                                    Dijitalleştirin
+                                </h2>
+                                <!-- Scroll hint -->
+                                <p id="scroll-hint" class="text-white/80 font-medium text-center mt-4"
+                                    style="font-size: 0.95rem; transform: translateX(0vw); transition: transform 0.05s linear, opacity 0.3s ease; opacity: 1; letter-spacing: 0.05em; text-shadow: 0 1px 8px rgba(0,0,0,0.2);">
+                                    ↓ &nbsp; Genişletmek için kaydırın
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Açıldıktan sonra görünen içerik -->
+                        <div id="scroll-expanded-content"
+                            style="opacity: 0; transition: opacity 0.7s ease; width: 100%; padding: 60px 32px 80px; position: relative;">
+                            <!-- Mavi gradient dekor (üstten) -->
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to bottom, rgba(43,102,190,0.04) 0%, rgba(43,102,190,0) 100%); pointer-events: none; z-index: 0;"></div>
+                            <!-- Dekor daireler -->
+                            <div style="position: absolute; top: -60px; right: 10%; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(43,102,190,0.05) 0%, transparent 70%); pointer-events: none; z-index: 0;"></div>
+                            <div style="position: absolute; bottom: 0; left: 5%; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(43,102,190,0.03) 0%, transparent 70%); pointer-events: none; z-index: 0;"></div>
+                            <div class="max-w-4xl mx-auto text-center" style="position: relative; z-index: 1;">
+                                <span
+                                    class="inline-block text-cta font-semibold mb-4 text-sm uppercase tracking-widest">Endüstriyel
+                                    IoT</span>
+                                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-heading">
+                                    Fabrikanızı Yapay Zeka ile<br>
+                                    <span class="text-cta">Güçlendirin</span>
+                                </h3>
+                                <p class="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
+                                    Indust.One sayesinde işletmenizi dijital ortama geçirerek fabrikayınızın hatalarını
+                                    sıfıra indirin.
+                                    PLC verilerinizi gerçek zamanlı izleyin, LLM agent ile yapay zeka destekli kontrol
+                                    sağlayın.
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-6 mb-10">
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-cta"></i>
+                                        <span>7/24 Gerçek Zamanlı İzleme</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-cta"></i>
+                                        <span>LLM Agent Kontrol</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-gray-700">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-cta"></i>
+                                        <span>PLC Entegrasyonu</span>
+                                    </div>
+                                </div>
+                                <a href="#contact"
+                                    class="inline-block bg-cta hover:bg-cta/90 text-white px-8 py-4 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                                    Detaylı Bilgi
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video → FAQ Dalga Geçişi -->
+        <div class="absolute bottom-0 left-0 right-0 pointer-events-none" style="z-index: 10; line-height: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 72" preserveAspectRatio="none" style="display:block; width:100%; height:72px;">
+                <path fill="#f8fafc" d="M0,36 C240,72 480,0 720,36 C960,72 1200,0 1440,36 L1440,72 L0,72 Z"/>
+            </svg>
+        </div>
+
+        <!-- Video Modal -->
+        <div id="video-modal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            aria-modal="true" role="dialog" aria-label="Video oynatıcı">
+            <button id="video-modal-close" type="button"
+                class="absolute right-4 top-4 z-[101] rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50"
+                aria-label="Videoyu kapat">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+            <div class="w-full max-w-4xl aspect-video rounded-xl overflow-hidden shadow-2xl">
+                <iframe id="video-modal-iframe" title="Indust.One" class="h-full w-full" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- (Features birleştirildi - projects section altına taşındı) -->
+    <section id="features" class="hidden">
+        <div class="absolute top-1/2 left-0 w-72 h-72 bg-gray-200/50 rounded-full blur-3xl -translate-y-1/2"></div>
+        <div class="absolute top-1/2 right-0 w-72 h-72 bg-gray-300/40 rounded-full blur-3xl -translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span data-aos="fade-up" class="inline-block text-cta font-semibold mb-4">Özellikler</span>
+                <h2 data-aos="fade-up" data-aos-delay="100"
+                    class="text-4xl md:text-5xl font-heading font-bold text-gray-900 mb-6">
+                    Akıllı Fabrika Yönetimi
+                </h2>
+                <p data-aos="fade-up" data-aos-delay="200" class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Indust.One ile fabrikanızı Endüstri 4.0 standartlarına taşıyın
+                </p>
+            </div>
+
+            <div
+                class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 md:gap-5 justify-items-center max-w-5xl mx-auto">
+                <!-- 1. Gerçek Zamanlı İzleme (highlight-card stili) -->
+                <div data-aos="fade-up" data-aos-delay="200"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=200&fit=crop"
+                                        alt="Gerçek Zamanlı İzleme" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Gerçek Zamanlı İzleme</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    Makinelerinizin anlık durumunu canlı takip edin. Milisaniye gecikmeli veri akışı.
+                                </p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-green-400 text-xs">
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                                <span>7/24 Kesintisiz Veri</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Tahminsel Bakım -->
+                <div data-aos="fade-up" data-aos-delay="300"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=200&h=200&fit=crop"
+                                        alt="Tahminsel Bakım" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Tahminsel Bakım</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    LLM agent ile arıza öncesi tahmin. Makine öğrenmesi bakım zamanını belirler.</p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-cta text-xs">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>AI Destekli Analiz</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Uzaktan Kontrol -->
+                <div data-aos="fade-up" data-aos-delay="400"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=200&h=200&fit=crop"
+                                        alt="Uzaktan Kontrol" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Uzaktan Kontrol</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    PLC üzerinden uzaktan komut. Başlatma, durdurma her yerden.</p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-cta text-xs">
+                                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                                <span>Her Yerden Erişim</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Akıllı Alarm Sistemi -->
+                <div data-aos="fade-up" data-aos-delay="500"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop"
+                                        alt="Akıllı Alarm Sistemi" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Akıllı Alarm Sistemi</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    Kritik eşik aşıldığında anında bildirim. SMS, e-posta, mobil push.</p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-orange-400 text-xs">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                                <span>Anlık Uyarılar</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Detaylı Raporlama -->
+                <div data-aos="fade-up" data-aos-delay="600"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&h=200&fit=crop"
+                                        alt="Detaylı Raporlama" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Detaylı Raporlama</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    Günlük, haftalık, aylık raporlar. OEE ve duruş analizi otomatik.</p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-cyan-400 text-xs">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>PDF & Excel Export</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Özelleştirilebilir Dashboard -->
+                <div data-aos="fade-up" data-aos-delay="700"
+                    class="group cursor-pointer highlight-card w-full max-w-[260px]">
+                    <div
+                        class="rounded-xl border border-white/10 bg-gradient-to-br from-[#010101] via-[#090909] to-[#010101] shadow-xl relative backdrop-blur-xl overflow-hidden hover:border-white/25 transition-all duration-500 h-full">
+                        <div class="absolute inset-0 z-0 overflow-hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tr from-white/5 to-white/10 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+                            </div>
+                            <div
+                                class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-gradient-to-tr from-white/10 to-transparent blur-2xl opacity-30 group-hover:opacity-50 transition-all duration-700">
+                            </div>
+                        </div>
+                        <div class="p-5 relative z-10 flex flex-col items-center text-center">
+                            <div class="relative mb-3">
+                                <div
+                                    class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shadow-xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 ring-2 ring-white/10">
+                                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=200&fit=crop"
+                                        alt="Özelleştirilebilir Dashboard" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <h3
+                                class="mb-2 text-lg font-heading font-bold bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                                Özelleştirilebilir Dashboard</h3>
+                            <div class="space-y-0.5 max-w-xs">
+                                <p
+                                    class="text-gray-300 text-xs leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
+                                    ThingsBoard ile widget'ları ekleyin. Grafik ve tabloları düzenleyin.</p>
+                            </div>
+                            <div class="mt-3 flex items-center gap-1.5 text-pink-400 text-xs">
+                                <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+                                <span>Drag & Drop</span>
+                            </div>
+                            <div
+                                class="mt-2 w-1/3 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent rounded-full group-hover:w-1/2 transition-all duration-500">
+                            </div>
+                            <div class="flex space-x-1.5 mt-2 opacity-60">
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute top-0 left-0 w-16 h-16 bg-gradient-to-br from-white/10 to-transparent rounded-br-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 w-16 h-16 bg-gradient-to-tl from-white/10 to-transparent rounded-tl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section: Açık Tema + Smoke Shader -->
+    <section id="faq" class="relative overflow-hidden section-soft-bottom scroll-mt-24" style="background:#f8fafc; min-height: 600px;">
+
+        <!-- WebGL Shader Canvas (beyaz-gri duman/yıldız efekti) -->
+        <canvas id="faq-shader-canvas" class="absolute inset-0 w-full h-full" style="touch-action:none; display:block;"></canvas>
+
+        <!-- Açık beyaz overlay – shader'ı çok hafif gösterir -->
+        <div class="absolute inset-0 z-0" style="background: rgba(248,250,252,0.78);"></div>
+
+        <!-- FAQ → Contact Dalga Geçişi -->
+        <div class="absolute bottom-0 left-0 right-0 pointer-events-none" style="z-index: 10; line-height: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 72" preserveAspectRatio="none" style="display:block; width:100%; height:72px;">
+                <path fill="#1e3a5f" d="M0,36 C360,0 1080,72 1440,36 L1440,72 L0,72 Z"/>
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24">
+
+            <!-- Başlık -->
+            <div class="text-center mb-14">
+                <div class="mb-6 inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold"
+                    style="background:rgba(43,102,190,0.08);border:1px solid rgba(43,102,190,0.2);color:#2B66BE;">
+                    Sık Sorulan Sorular
+                </div>
+                <h2 data-aos="fade-up"
+                    class="font-heading font-bold text-gray-900 mb-4"
+                    style="font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.15;">
+                    Merak Ettikleriniz
+                </h2>
+                <p data-aos="fade-up" data-aos-delay="150" class="text-gray-500" style="font-size:1rem;">
+                    Indust.One hakkında en çok sorulan sorular ve cevapları
+                </p>
+            </div>
+
+            <!-- FAQ Kartları -->
+            <div class="space-y-3">
+
+                <div data-aos="fade-up" data-aos-delay="200"
+                    class="faq-item rounded-xl p-6 transition-all duration-300 bg-white hover:shadow-md"
+                    style="border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                    <div class="faq-question flex items-center justify-between cursor-pointer">
+                        <h3 class="text-base font-bold text-gray-900" style="font-family:'Poppins',sans-serif;">Indust.One hangi PLC markalarını destekler?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 flex-shrink-0 text-cta"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 text-sm leading-relaxed mt-3">Siemens, Allen-Bradley (Rockwell), Schneider Electric, ABB, Omron, Mitsubishi ve diğer tüm major PLC markalarıyla uyumludur. Modbus, OPC UA, Ethernet/IP protokolleri desteklenir.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="280"
+                    class="faq-item rounded-xl p-6 transition-all duration-300 bg-white hover:shadow-md"
+                    style="border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                    <div class="faq-question flex items-center justify-between cursor-pointer">
+                        <h3 class="text-base font-bold text-gray-900" style="font-family:'Poppins',sans-serif;">Veri güvenliği nasıl sağlanıyor?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 flex-shrink-0 text-cta"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 text-sm leading-relaxed mt-3">SSL/TLS şifreleme, VPN bağlantıları ve ISO 27001 sertifikalı altyapı kullanılır. Tüm veriler şifrelenmiş kanallar üzerinden iletilir ve güvenli bulut sunucularında saklanır.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="360"
+                    class="faq-item rounded-xl p-6 transition-all duration-300 bg-white hover:shadow-md"
+                    style="border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                    <div class="faq-question flex items-center justify-between cursor-pointer">
+                        <h3 class="text-base font-bold text-gray-900" style="font-family:'Poppins',sans-serif;">Yapay zeka modelleri nasıl eğitiliyor?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 flex-shrink-0 text-cta"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 text-sm leading-relaxed mt-3">LLM agent modellerimiz fabrikanızdan toplanan gerçek zamanlı verilerle sürekli öğrenir. Başlangıçta genel endüstri modelleri kullanılır, zamanla makinelerinize özel hale gelir.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="440"
+                    class="faq-item rounded-xl p-6 transition-all duration-300 bg-white hover:shadow-md"
+                    style="border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                    <div class="faq-question flex items-center justify-between cursor-pointer">
+                        <h3 class="text-base font-bold text-gray-900" style="font-family:'Poppins',sans-serif;">Kurulum süreci ne kadar sürer?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 flex-shrink-0 text-cta"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 text-sm leading-relaxed mt-3">Ortalama 1-4 hafta arasında tamamlanır. İlk hafta PLC entegrasyonu, ardından dashboard kurulumu ve AI model eğitimi gerçekleştirilir.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="520"
+                    class="faq-item rounded-xl p-6 transition-all duration-300 bg-white hover:shadow-md"
+                    style="border:1px solid #d1d5db;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                    <div class="faq-question flex items-center justify-between cursor-pointer">
+                        <h3 class="text-base font-bold text-gray-900" style="font-family:'Poppins',sans-serif;">Uzaktan kontrol için ne gerekiyor?</h3>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 flex-shrink-0 text-cta"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600 text-sm leading-relaxed mt-3">PLC'nizin network'e bağlı olması ve Indust.One gateway cihazının kurulu olması yeterlidir. Web arayüzü veya mobil uygulama üzerinden her yerden güvenli bağlantı sağlanır.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden scroll-mt-24" style="background: linear-gradient(135deg, #1e3a5f 0%, #2a4a7f 40%, #1a3358 70%, #243d6e 100%);">
+        <!-- Dot grid overlay -->
+        <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <!-- Glow orbs -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(99,160,255,0.3) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(147,197,253,0.2) 0%, transparent 70%); transform: translate(-30%, 30%);"></div>
+        <div class="absolute top-1/2 left-1/2 w-[600px] h-[300px] rounded-full pointer-events-none" style="background: radial-gradient(ellipse, rgba(99,160,255,0.12) 0%, transparent 70%); transform: translate(-50%, -50%);"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <span data-aos="fade-right" class="inline-block font-semibold mb-4 text-sm tracking-widest uppercase" style="color: #7dd3fc;">Demo Talep Et</span>
+                    <h2 data-aos="fade-right" data-aos-delay="100"
+                        class="text-4xl md:text-5xl font-heading font-bold mb-6">
+                        <span class="text-white">Fabrikanız İçin</span><br>
+                        <span style="color: #93c5fd; text-shadow: 0 0 20px rgba(147,197,253,0.4);">Indust.One</span> <span class="text-white">Deneyin</span>
+                    </h2>
+                    <p data-aos="fade-right" data-aos-delay="200" class="text-white/60 text-lg mb-10">
+                        Ücretsiz demo ile Indust.One'un fabrikanıza nasıl değer katabileceğini görün.
+                        Uzman ekibimiz size özel bir sunum hazırlasın.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div data-aos="fade-right" data-aos-delay="400" class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-cta/20 rounded-xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-cta"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-medium">E-posta</div>
+                                <a href="mailto:info@industaiq.com"
+                                    class="text-white/60 hover:text-white transition-colors">info@industaiq.com</a>
+                            </div>
+                        </div>
+                        <div data-aos="fade-right" data-aos-delay="600" class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                                <i data-lucide="headset" class="w-6 h-6 text-green-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-medium">Teknik Destek</div>
+                                <div class="text-white/60">7/24 Canlı Destek Hattı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-4 mt-10">
+                        <a href="https://www.linkedin.com/company/industaiq"
+                            class="w-12 h-12 rounded-xl flex items-center justify-center transition-all cursor-pointer group"
+                            style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);"
+                            onmouseover="this.style.background='#2B66BE'; this.style.borderColor='#2B66BE';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.12)';"
+                            target="_blank" rel="noopener noreferrer" onclick="window.open('https://www.linkedin.com/company/industaiq', '_blank'); return false;">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-white/70 group-hover:text-white transition-colors"></i>
+                        </a>
+                        <a href="https://www.instagram.com/industaiq/"
+                            class="w-12 h-12 rounded-xl flex items-center justify-center transition-all cursor-pointer group"
+                            style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);"
+                            onmouseover="this.style.background='#2B66BE'; this.style.borderColor='#2B66BE';"
+                            onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.12)';"
+                            target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="instagram" class="w-5 h-5 text-white/70 group-hover:text-white transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div data-aos="fade-left" data-aos-delay="300"
+                    class="rounded-2xl p-8"
+                    style="background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);">
+                    <h3 class="text-2xl font-heading font-semibold text-white mb-6">Demo Formu</h3>
+                    <form name="demo-request" method="POST" action="/" netlify data-netlify="true"
+                        data-netlify-honeypot="bot-field" class="space-y-6">
+                        <input type="hidden" name="form-name" value="demo-request">
+                        <div class="hidden">
+                            <label>Don’t fill this out: <input name="bot-field"></label>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-white/80 font-medium mb-2">Ad Soyad</label>
+                                <input type="text" id="name" name="name" required
+                                    class="w-full rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cta transition-colors" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);"
+                                    placeholder="Adınız Soyadınız">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-white/80 font-medium mb-2">Şirket Adı</label>
+                                <input type="text" id="company" name="company" required
+                                    class="w-full rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cta transition-colors" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);"
+                                    placeholder="Şirketinizin adı">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-1 gap-6">
+                            <div>
+                                <label for="email" class="block text-white/80 font-medium mb-2">E-posta</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cta transition-colors" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);"
+                                    placeholder="mail@sirket.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="sector" class="block text-white/80 font-medium mb-2">Sektör</label>
+                            <select id="sector" name="sector" required
+                                class="w-full rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cta transition-colors" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);">
+                                <option value="" style="background:#0f2044;">Sektör Seçin</option>
+                                <option value="automotive" style="background:#0f2044;">Otomotiv</option>
+                                <option value="food" style="background:#0f2044;">Gıda & İçecek</option>
+                                <option value="textile" style="background:#0f2044;">Tekstil</option>
+                                <option value="metal" style="background:#0f2044;">Metal & Makine</option>
+                                <option value="plastic" style="background:#0f2044;">Plastik & Kimya</option>
+                                <option value="energy" style="background:#0f2044;">Enerji</option>
+                                <option value="other" style="background:#0f2044;">Diğer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-white/80 font-medium mb-2">Notunuz (Opsiyonel)</label>
+                            <textarea id="message" name="message" rows="4"
+                                class="w-full rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-cta transition-colors resize-none" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);"
+                                placeholder="İhtiyaçlarınız veya sorularınız..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-cta hover:bg-cta/90 text-white py-4 rounded-xl font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 glow-btn">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            Ücretsiz Demo Talep Et
+                        </button>
+                        <p class="text-white/30 text-sm text-center">
+                            Formu göndererek <a href="#" class="text-cta hover:underline">gizlilik politikamızı</a>
+                            kabul etmiş olursunuz.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-cta/30 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Footer Top -->
+            <div class="grid md:grid-cols-4 gap-10 mb-10">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="text-2xl font-heading font-bold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="brain-circuit" class="w-8 h-8 text-cta"></i>
+                        Indust.One
+                    </a>
+                    <p class="text-white/60 mb-6 max-w-md">
+                        Endüstriyel IoT ve yapay zeka ile fabrikanızı geleceğe taşıyın.
+                        PLC entegrasyonu, gerçek zamanlı izleme ve akıllı kontrol tek platformda.
+                    </p>
+                    <div class="flex items-center gap-2 text-white/60 text-sm">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i>
+                        <span>ISO 27001 Sertifikalı Güvenlik</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-heading font-semibold mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about"
+                                class="text-white/60 hover:text-cta transition-colors cursor-pointer">Hakkımızda</a>
+                        </li>
+                        <li><a href="#projects"
+                                class="text-white/60 hover:text-cta transition-colors cursor-pointer">Dashboard</a></li>
+                        <li><a href="#features"
+                                class="text-white/60 hover:text-cta transition-colors cursor-pointer">Özellikler</a>
+                        </li>
+                        <li><a href="#faq" class="text-white/60 hover:text-cta transition-colors cursor-pointer">SSS</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-white/60 hover:text-cta transition-colors cursor-pointer">Blog</a></li>
+                        <li><a href="#contact"
+                                class="text-white/60 hover:text-cta transition-colors cursor-pointer">Demo Talep</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-heading font-semibold mb-4">İletişim</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-white/60">
+                            <i data-lucide="mail" class="w-4 h-4 text-cta"></i>
+                            <a href="mailto:info@industaiq.com"
+                                class="hover:text-white underline underline-offset-4 decoration-white/20 hover:decoration-white/50 transition-colors">info@industaiq.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="border-t border-white/10 pt-8 pb-8">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-6">
+                        <h4 class="text-white font-heading font-semibold text-xl mb-2">Haberlerden Haberdar Olun</h4>
+                        <p class="text-white/60 text-sm">Yeni özellikler, güncellemeler ve endüstri haberlerinden ilk
+                            siz haberdar olun.</p>
+                    </div>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                        <input type="email" id="newsletter-email" placeholder="E-posta adresiniz" required
+                            class="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-cta transition-colors">
+                        <button type="submit"
+                            class="bg-cta hover:bg-cta/90 text-white px-6 py-3 rounded-xl font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Abone Ol
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-cta/30 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-white/60 text-sm">
+                    &copy; 2026 Indust.One. Tüm hakları saklıdır.
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/60 hover:text-cta transition-colors cursor-pointer text-sm">Gizlilik
+                        Politikası</a>
+                    <a href="#" class="text-white/60 hover:text-cta transition-colors cursor-pointer text-sm">Kullanım
+                        Şartları</a>
+                    <a href="#" class="text-white/60 hover:text-cta transition-colors cursor-pointer text-sm">KVKK</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Yukarı Çık">
+        <i data-lucide="arrow-up" class="w-6 h-6 text-white"></i>
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-consent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex-1">
+                    <p class="text-white text-sm">
+                        Bu web sitesi, size en iyi deneyimi sunmak için çerezler kullanmaktadır.
+                        Siteyi kullanmaya devam ederek <a href="#" class="text-cta hover:underline">çerez
+                            politikamızı</a> kabul etmiş olursunuz.
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="cookie-accept"
+                        class="bg-cta hover:bg-cta/90 text-white px-6 py-2 rounded-xl font-medium transition-all cursor-pointer whitespace-nowrap">
+                        Kabul Et
+                    </button>
+                    <button id="cookie-decline"
+                        class="bg-white/10 hover:bg-white/20 text-white px-6 py-2 rounded-xl font-medium transition-all cursor-pointer border border-white/20 whitespace-nowrap">
+                        Reddet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JS Libraries -->
+    <!-- AOS - Animate On Scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Typed.js - Typing Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.16/typed.umd.min.js"></script>
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Vanilla Tilt - 3D Card Effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ========== AOS - Animate On Scroll ==========
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50,
+            delay: 0,
+        });
+
+        // ========== Preloader ==========
+        // Sadece ilk defa girişte preloader göster (sessionStorage kullan)
+        const hasSeenPreloader = sessionStorage.getItem('hasSeenPreloader');
+
+        if (!hasSeenPreloader) {
+            document.body.style.overflow = 'hidden';
+            const startTime = Date.now();
+
+            window.addEventListener('load', function () {
+                const loader = document.getElementById('loader-wrapper');
+                const minDisplayTime = 2500;
+                const elapsedTime = Date.now() - startTime;
+                const remainingTime = Math.max(0, minDisplayTime - elapsedTime);
+
+                setTimeout(function () {
+                    loader.classList.add('fade-out');
+                    setTimeout(function () {
+                        loader.style.display = 'none';
+                        document.body.style.overflow = '';
+
+                        // İlk girişi işaretle
+                        sessionStorage.setItem('hasSeenPreloader', 'true');
+
+                        // Initialize animations after preloader
+                        initAnimations();
+                    }, 500);
+                }, remainingTime);
+            });
+        } else {
+            // Preloader'ı hemen gizle ve animasyonları başlat
+            const loader = document.getElementById('loader-wrapper');
+            if (loader) {
+                loader.style.display = 'none';
+            }
+            document.body.style.overflow = '';
+            // Animasyonları başlat (sayfa yüklendiğinde)
+            if (document.readyState === 'complete') {
+                initAnimations();
+            } else {
+                window.addEventListener('load', function () {
+                    initAnimations();
+                });
+            }
+        }
+
+        // Yedek mekanizma: 5 saniye sonra her halükarda kapat (sadece ilk girişte)
+        if (!hasSeenPreloader) {
+            setTimeout(function () {
+                const loader = document.getElementById('loader-wrapper');
+                if (loader && loader.style.display !== 'none') {
+                    loader.classList.add('fade-out');
+                    setTimeout(function () {
+                        loader.style.display = 'none';
+                        document.body.style.overflow = '';
+                        sessionStorage.setItem('hasSeenPreloader', 'true');
+                        if (typeof initAnimations === 'function') {
+                            initAnimations();
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+
+        // ========== Main Animation Initializer ==========
+        function initAnimations() {
+            // Counter Animation
+            animateCounters();
+
+            // GSAP Animations
+            initGSAPAnimations();
+
+            // Particles.js
+            initParticles();
+
+            // Tilt Effect on Cards
+            initTiltEffect();
+        }
+
+        // ========== Counter Animation ==========
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                // Start counter when in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(counter);
+            });
+        }
+
+        // ========== GSAP Animations ==========
+        function initGSAPAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Parallax effect on background elements
+            gsap.utils.toArray('.float-animation').forEach(elem => {
+                gsap.to(elem, {
+                    y: -50,
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1
+                    }
+                });
+            });
+
+            // Navbar scroll effect: devre dışı – renk sabit kalır
+
+            // Section reveal animations
+            gsap.utils.toArray('section').forEach(section => {
+                gsap.from(section, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+        }
+
+        // ========== Particles.js ==========
+        function initParticles() {
+            const particlesConfig = {
+                particles: {
+                    number: { value: 60, density: { enable: true, value_area: 800 } },
+                    color: { value: '#a55e4c' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.3, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#2B66BE',
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: false,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: { enable: true, mode: 'grab' },
+                        onclick: { enable: true, mode: 'push' },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { distance: 140, line_linked: { opacity: 0.5 } },
+                        push: { particles_nb: 4 }
+                    }
+                },
+                retina_detect: true
+            };
+
+            // Hero particles
+            if (document.getElementById('particles-js')) {
+                particlesJS('particles-js', particlesConfig);
+            }
+
+            // About particles
+            if (document.getElementById('particles-about')) {
+                particlesJS('particles-about', particlesConfig);
+            }
+
+            // Projects particles
+            if (document.getElementById('particles-projects')) {
+                particlesJS('particles-projects', particlesConfig);
+            }
+
+            // Video particles (white)
+            if (document.getElementById('particles-video')) {
+                const videoParticlesConfig = {
+                    ...particlesConfig,
+                    particles: {
+                        ...particlesConfig.particles,
+                        color: { value: '#ffffff' },
+                        line_linked: {
+                            ...particlesConfig.particles.line_linked,
+                            color: '#ffffff',
+                            opacity: 0.2
+                        }
+                    }
+                };
+                particlesJS('particles-video', videoParticlesConfig);
+            }
+        }
+
+        // ========== Vanilla Tilt Effect ==========
+        function initTiltEffect() {
+            VanillaTilt.init(document.querySelectorAll('.tilt-card'), {
+                max: 15,
+                speed: 400,
+                glare: true,
+                'max-glare': 0.2,
+            });
+
+            // Also apply to service cards on hover
+            VanillaTilt.init(document.querySelectorAll('.card-hover'), {
+                max: 10,
+                speed: 300,
+                glare: true,
+                'max-glare': 0.1,
+            });
+        }
+
+        // ========== Mobile Menu Toggle ==========
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+            // Animate hamburger to X
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // ========== Mockup Carousel (1.png / 2.png / 3.png) ==========
+        const mockupSlides = ['assets/img/1.png', 'assets/img/2.png', 'assets/img/3.png'];
+        const mockupDescriptions = [
+            'Üretimi anlık izleyin, sorunları hızlı fark edin.<br>Verileri tek ekranda görün, kolayca takip edin.',
+            'Raporları inceleyin, verimi artırın.<br>Hangi noktada kayıp var kolayca görün.',
+            'Riskleri erken yakalayın, planlı ilerleyin.<br>Beklenmedik duruşları azaltın.'
+        ];
+        let mockupIndex = 0;
+
+        const mockupImgA = document.getElementById('mockupImgA');
+        const mockupImgB = document.getElementById('mockupImgB');
+        let mockupUseA = true;
+        let mockupAnimating = false;
+        const mockupPrev = document.getElementById('prevSlide');
+        const mockupNext = document.getElementById('nextSlide');
+        const mockupIndicators = document.querySelectorAll('.indicator');
+        const mockupDescription = document.getElementById('carousel-description');
+
+        function setMockupSlide(index) {
+            if (mockupAnimating) return;
+            mockupIndex = (index + mockupSlides.length) % mockupSlides.length;
+
+            const base = mockupUseA ? mockupImgA : mockupImgB;
+            const overlay = mockupUseA ? mockupImgB : mockupImgA;
+            if (base && overlay) {
+                mockupAnimating = true;
+                gsap.killTweensOf([base, overlay]);
+                overlay.src = mockupSlides[mockupIndex];
+                overlay.style.opacity = '0';
+                gsap.to(overlay, {
+                    opacity: 1,
+                    duration: 0.35,
+                    ease: 'power2.out',
+                    onComplete: () => {
+                        // Keep a visible image at all times; swap layers after fade-in
+                        base.style.opacity = '0';
+                        overlay.style.opacity = '1';
+                        mockupUseA = !mockupUseA;
+                        mockupAnimating = false;
+                    },
+                });
+            }
+
+            if (mockupDescription && mockupDescriptions[mockupIndex]) {
+                mockupDescription.innerHTML = mockupDescriptions[mockupIndex];
+            }
+
+            mockupIndicators.forEach((ind, i) => {
+                ind.classList.toggle('active', i === mockupIndex);
+            });
+        }
+
+        if (mockupPrev) {
+            mockupPrev.style.display = '';
+            mockupPrev.addEventListener('click', () => setMockupSlide(mockupIndex - 1));
+        }
+        if (mockupNext) {
+            mockupNext.style.display = '';
+            mockupNext.addEventListener('click', () => setMockupSlide(mockupIndex + 1));
+        }
+
+        mockupIndicators.forEach((indicator, i) => {
+            indicator.addEventListener('click', () => setMockupSlide(i));
+        });
+
+        setMockupSlide(0);
+        setInterval(() => setMockupSlide(mockupIndex + 1), 5000);
+
+        // ========== Video Thumbnail Player (Modal) ==========
+        const YOUTUBE_VIDEO_ID = 'XZkp-9_5sZs';
+        const videoThumbnail = document.getElementById('video-thumbnail-player');
+        const videoModal = document.getElementById('video-modal');
+        const videoModalClose = document.getElementById('video-modal-close');
+        const videoModalIframe = document.getElementById('video-modal-iframe');
+
+        function openVideoModal() {
+            if (!videoModal || !videoModalIframe) return;
+            const embedUrl = `https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`;
+            videoModalIframe.src = embedUrl;
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeVideoModal() {
+            if (!videoModal || !videoModalIframe) return;
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+            videoModalIframe.src = '';
+            document.body.style.overflow = '';
+        }
+
+        if (videoThumbnail) {
+            videoThumbnail.addEventListener('click', openVideoModal);
+            videoThumbnail.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openVideoModal();
+                }
+            });
+        }
+        if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
+        });
+        if (videoModal) {
+            videoModal.addEventListener('click', function (e) {
+                if (e.target === videoModal) closeVideoModal();
+            });
+        }
+
+        // ========== Smooth Scroll ==========
+        window._isNavScrolling = false;
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '') return;
+
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    // Video scroll lock'unu bypass et
+                    window._isNavScrolling = true;
+                    document.body.style.overflow = '';
+                    document.documentElement.style.overflow = '';
+
+                    const navbar = document.querySelector('nav');
+                    const navbarHeight = navbar ? navbar.offsetHeight + 20 : 100;
+                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+
+                    window.scrollTo({
+                        top: Math.max(0, targetPosition),
+                        behavior: 'smooth'
+                    });
+                    history.replaceState(null, '', href);
+
+                    // Smooth scroll bitene kadar flag'i koru
+                    setTimeout(function() { window._isNavScrolling = false; }, 1200);
+
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        if (icon) {
+                            icon.setAttribute('data-lucide', 'menu');
+                            lucide.createIcons();
+                        }
+                    }
+                }
+            });
+        });
+
+        // ========== Magnetic Button Effect ==========
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // ========== Close Mobile Menu on Link Click ==========
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // ========== Scroll Progress Bar ==========
+        const scrollProgress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // ========== Back to Top Button ==========
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize icons for back to top button
+        lucide.createIcons();
+
+        // ========== Toast Notification ==========
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icon = type === 'success' ? 'check-circle' : 'alert-circle';
+            toast.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i data-lucide="${icon}" class="w-5 h-5 ${type === 'success' ? 'text-green-400' : 'text-red-400'}"></i>
+                    <span class="text-white text-sm">${message}</span>
+                </div>
+            `;
+
+            toastContainer.appendChild(toast);
+            lucide.createIcons();
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // ========== Form Submission (Netlify Forms - AJAX) ==========
+        const contactForm = document.querySelector('form[name="demo-request"]');
+        if (contactForm) {
+            const encode = (data) =>
+                Object.keys(data)
+                    .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+                    .join('&');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const originalText = btn ? btn.innerHTML : '';
+
+                if (btn) {
+                    btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Gönderiliyor...';
+                    btn.disabled = true;
+                    lucide.createIcons();
+                }
+
+                try {
+                    const formData = new FormData(contactForm);
+                    const data = {};
+                    formData.forEach((value, key) => {
+                        data[key] = value;
+                    });
+
+                    const response = await fetch('/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: encode(data),
+                    });
+
+                    if (!response.ok) throw new Error('Form submit failed');
+
+                    // Best-effort email notification (requires server-side config)
+                    let emailOk = true;
+                    try {
+                        const emailRes = await fetch('/api/demo-request-email', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data),
+                        });
+                        if (!emailRes.ok) {
+                            console.warn('Email notification failed:', await emailRes.text().catch(() => ''));
+                            emailOk = false;
+                        }
+                    } catch (emailErr) {
+                        console.warn('Email notification request failed:', emailErr);
+                        emailOk = false;
+                    }
+
+                    if (btn) {
+                        btn.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i> Gönderildi!';
+                        btn.classList.remove('bg-cta');
+                        btn.classList.add('bg-green-500');
+                        lucide.createIcons();
+                    }
+
+                    showToast(
+                        emailOk
+                            ? 'Demo talebiniz alındı. En kısa sürede size dönüş yapacağız.'
+                            : 'Demo talebiniz alındı. (E-posta bildirimi henüz aktif değil.)',
+                        'success'
+                    );
+
+                    setTimeout(() => {
+                        if (btn) {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                            btn.classList.remove('bg-green-500');
+                            btn.classList.add('bg-cta');
+                            lucide.createIcons();
+                        }
+                        contactForm.reset();
+                    }, 2000);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Form gönderilemedi. Lütfen daha sonra tekrar deneyin.', 'error');
+
+                    if (btn) {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        lucide.createIcons();
+                    }
+                }
+            });
+        }
+
+        // ========== Cursor Glow Effect (Optional) ==========
+        const cursor = document.createElement('div');
+        cursor.className = 'cursor-glow';
+        cursor.style.cssText = `
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+            opacity: 0;
+        `;
+        document.body.appendChild(cursor);
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.opacity = '1';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '0';
+        });
+
+        // ========== FAQ Accordion ==========
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ========== About: ContainerScroll-style Tablet Animasyonu ==========
+        (function aboutScrollAnimation() {
+            var section = document.getElementById('about');
+            var tabletCol = document.getElementById('about-tablet-col');
+            var textCol = document.getElementById('about-text-col');
+            var card = document.getElementById('about-card');
+            var cardHeader = document.getElementById('about-card-header');
+            var featItems = document.querySelectorAll('.about-feat-item');
+            var ctaRow = document.getElementById('about-cta-row');
+            if (!section || !card) return;
+
+            // CSS keyframes inject
+            if (!document.getElementById('about-anim-styles')) {
+                var s = document.createElement('style');
+                s.id = 'about-anim-styles';
+                s.textContent =
+                    '@keyframes aboutGlowPulse {' +
+                    '  0%,100%{opacity:.7;transform:scale(1.15) translateY(8%)}' +
+                    '  50%{opacity:1;transform:scale(1.25) translateY(10%)}' +
+                    '}';
+                document.head.appendChild(s);
+            }
+
+            var ticking = false;
+            var sectionRevealed = false;
+
+            function lerp(a, b, t) { return a + (b - a) * t; }
+            function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+            function update() {
+                var vh = window.innerHeight;
+                var rect = section.getBoundingClientRect();
+                var sectionH = section.offsetHeight;
+
+                // ── Reveal trigger (section top %80 viewport'a girince) ──
+                var revealTrigger = vh * 0.80;
+                if (rect.top < revealTrigger && !sectionRevealed) {
+                    sectionRevealed = true;
+
+                    // Yazı soldan gelir
+                    if (textCol) {
+                        textCol.style.opacity = '1';
+                        textCol.style.transform = 'translateX(0)';
+                    }
+                    // Tablet fade-in
+                    if (tabletCol) {
+                        tabletCol.style.opacity = '1';
+                    }
+                    // Feature pill'leri staggered
+                    featItems.forEach(function (el, i) {
+                        setTimeout(function () {
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateY(0)';
+                        }, 400 + i * 110);
+                    });
+                    if (ctaRow) {
+                        setTimeout(function () {
+                            ctaRow.style.opacity = '1';
+                            ctaRow.style.transform = 'translateY(0)';
+                        }, 750);
+                    }
+
+                } else if (rect.top >= revealTrigger && sectionRevealed) {
+                    sectionRevealed = false;
+                    if (textCol) {
+                        textCol.style.opacity = '0';
+                        textCol.style.transform = 'translateX(-70px)';
+                    }
+                    if (tabletCol) { tabletCol.style.opacity = '0'; }
+                    featItems.forEach(function (el) {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(16px)';
+                    });
+                    if (ctaRow) {
+                        ctaRow.style.opacity = '0';
+                        ctaRow.style.transform = 'translateY(16px)';
+                    }
+                }
+
+                // ── ContainerScroll: scrollYProgress hesapla ──
+                // 0 = section top viewport'ta, 1 = section bottom viewport'ta
+                var scrolled = -rect.top; // ne kadar scroll edildi
+                var maxScroll = sectionH - vh;
+                var progress = maxScroll > 0 ? clamp(scrolled / maxScroll, 0, 1) : 0;
+
+                // rotateX: 20 → 0 (progress 0→1)
+                var rotateX = lerp(20, 0, progress);
+                // scale: 1.05 → 1 (progress 0→1)
+                var scale = lerp(1.05, 1, progress);
+                // header translateY: 0 → -100px (progress 0→1)
+                var headerY = lerp(0, -80, progress);
+
+                if (card) {
+                    card.style.transform = 'rotateX(' + rotateX.toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
+                }
+                if (cardHeader) {
+                    cardHeader.style.transform = 'translateY(' + headerY.toFixed(1) + 'px)';
+                }
+
+                ticking = false;
+            }
+
+            function onScroll() {
+                if (!ticking) {
+                    requestAnimationFrame(update);
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', function () { requestAnimationFrame(update); });
+            setTimeout(update, 120);
+        })();
+
+        // ========== Newsletter Form ==========
+        const newsletterForm = document.getElementById('newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('newsletter-email').value;
+
+                // Simulate newsletter subscription
+                showToast('E-posta adresiniz başarıyla kaydedildi! 🎉', 'success');
+                newsletterForm.reset();
+            });
+        }
+
+        // ========== Cookie Consent ==========
+        const cookieConsent = document.getElementById('cookie-consent');
+        const cookieAccept = document.getElementById('cookie-accept');
+        const cookieDecline = document.getElementById('cookie-decline');
+
+        // Check if user has already accepted/declined cookies
+        if (!localStorage.getItem('cookieConsent')) {
+            setTimeout(() => {
+                cookieConsent.classList.add('show');
+            }, 2000); // Show after 2 seconds
+        }
+
+        if (cookieAccept) {
+            cookieAccept.addEventListener('click', () => {
+                localStorage.setItem('cookieConsent', 'accepted');
+                cookieConsent.classList.remove('show');
+                setTimeout(() => {
+                    cookieConsent.style.display = 'none';
+                }, 400);
+            });
+        }
+
+        if (cookieDecline) {
+            cookieDecline.addEventListener('click', () => {
+                localStorage.setItem('cookieConsent', 'declined');
+                cookieConsent.classList.remove('show');
+                setTimeout(() => {
+                    cookieConsent.style.display = 'none';
+                }, 400);
+            });
+        }
+
+        // ========== Lazy Load Images ==========
+        if ('loading' in HTMLImageElement.prototype) {
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                img.src = img.dataset.src;
+            });
+        }
+
+        // ========== Sayfa yüklendiğinde scroll pozisyonunu en üste sabitle ==========
+        // Sayfa yüklendiğinde ve her hash değişikliğinde scroll pozisyonunu kontrol et
+        function scrollToTop() {
+            if (window.scrollY !== 0) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Sayfa yüklendiğinde
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scrollToTop);
+        } else {
+            scrollToTop();
+        }
+
+        // Hash değişikliğinde (anchor linkler için)
+        window.addEventListener('hashchange', function () {
+            // Eğer hash yoksa en üste git
+            if (!window.location.hash || window.location.hash === '#') {
+                setTimeout(scrollToTop, 100);
+            }
+        });
+
+        // Sayfa tamamen yüklendiğinde tekrar kontrol et
+        window.addEventListener('load', function () {
+            setTimeout(scrollToTop, 50);
+        });
+
+        // History API kullanıldığında da kontrol et
+        window.addEventListener('popstate', scrollToTop);
+
+        // ========== ScrollExpandMedia-style Video Bölümü ==========
+        (function scrollExpandMediaInit() {
+            var scrollBg    = document.getElementById('scroll-bg');
+            var mediaCard   = document.getElementById('scroll-media-card');
+            var mediaOverlay= document.getElementById('scroll-media-overlay');
+            var title1      = document.getElementById('scroll-title-1');
+            var title2      = document.getElementById('scroll-title-2');
+            var hint        = document.getElementById('scroll-hint');
+            var expandedContent = document.getElementById('scroll-expanded-content');
+            var videoSection= document.getElementById('video');
+
+            if (!mediaCard || !videoSection) return;
+
+            var scrollProgress     = 0;
+            var mediaFullyExpanded = false;
+            var showContent        = false;
+            var touchStartY        = 0;
+            var isLocked           = false;
+            var sectionOffset      = 0;
+            // Race condition önleyiciler:
+            var isProgrammatic     = false; // lockScroll'un tetiklediği scroll event'lerini yoksay
+            var lockCooldown       = false; // unlockScroll sonrası geçici yeniden-kilit engeli
+            var cooldownTimer      = null;
+
+            function isMobile() { return window.innerWidth < 768; }
+
+            function refreshOffset() {
+                sectionOffset = videoSection.getBoundingClientRect().top + window.scrollY;
+            }
+
+            function lockScroll() {
+                refreshOffset();
+                isProgrammatic = true;
+                window.scrollTo({ top: sectionOffset, behavior: 'instant' });
+                // Programmatic scroll event'i geçtikten sonra bayrağı kaldır
+                setTimeout(function() { isProgrammatic = false; }, 80);
+                document.body.style.overflow = 'hidden';
+                document.documentElement.style.overflow = 'hidden';
+                isLocked = true;
+            }
+
+            function unlockScroll() {
+                document.body.style.overflow = '';
+                document.documentElement.style.overflow = '';
+                isLocked = false;
+                // 600ms boyunca yeniden kilitleme yapılmasın
+                lockCooldown = true;
+                if (cooldownTimer) clearTimeout(cooldownTimer);
+                cooldownTimer = setTimeout(function() { lockCooldown = false; }, 600);
+            }
+
+            function applyState() {
+                var mob = isMobile();
+                var w = 340 + scrollProgress * (mob ? 400 : 700);
+                var h = 420 + scrollProgress * (mob ? 120 : 180);
+                mediaCard.style.width  = w + 'px';
+                mediaCard.style.height = h + 'px';
+
+                if (scrollBg)     scrollBg.style.opacity     = (1 - scrollProgress).toFixed(3);
+                if (mediaOverlay) mediaOverlay.style.opacity  = Math.max(0, 0.35 - scrollProgress * 0.3).toFixed(3);
+
+                var tx = scrollProgress * (mob ? 180 : 150);
+                if (title1) title1.style.transform = 'translateX(-' + tx + 'vw)';
+                if (title2) title2.style.transform = 'translateX('  + tx + 'vw)';
+
+                if (hint) {
+                    hint.style.transform = 'translateX(' + tx + 'vw)';
+                    hint.style.opacity   = Math.max(0, 1 - scrollProgress * 3).toFixed(3);
+                }
+
+                if (expandedContent) {
+                    expandedContent.style.opacity      = showContent ? '1' : '0';
+                    expandedContent.style.pointerEvents= showContent ? 'auto' : 'none';
+                }
+
+                var playBtn = document.getElementById('scroll-play-btn');
+                if (playBtn) playBtn.style.transform = 'scale(' + (1 + scrollProgress * 0.3).toFixed(3) + ')';
+
+                var videoLabel = document.getElementById('scroll-video-label');
+                if (videoLabel) videoLabel.style.opacity = Math.max(0, 1 - scrollProgress * 4).toFixed(3);
+            }
+
+            // Scroll olayı: section'a girildiğinde kilitle, geri dönüldüğünde çöküşü tetikle
+            function handleScroll() {
+                // Menü tıklamasıyla smooth scroll yapılıyorsa → video lock'unu tamamen atla
+                if (window._isNavScrolling) return;
+                // lockScroll'un kendi tetiklediği scroll event'ini yoksay
+                if (isProgrammatic) return;
+                // unlockScroll sonrası soğuma süresi — yeniden kilitleme yok
+                if (lockCooldown) return;
+                // overflow:hidden aktifken buraya normalde gelinmez, güvenlik için dön
+                if (isLocked) return;
+
+                refreshOffset();
+
+                // Kullanıcı yukarıdan section'a doğru ilerliyor → kilitle
+                // Sadece section'ın üst bölgesindeyken kilitle, geçtikten sonra kilitleme
+                if (!mediaFullyExpanded && window.scrollY >= sectionOffset - 40 && window.scrollY <= sectionOffset + 200) {
+                    lockScroll();
+                    return;
+                }
+
+                // Kullanıcı expanded içerikten geri çıktı, section başına döndü → çöküşü başlat
+                if (mediaFullyExpanded && window.scrollY <= sectionOffset + 5) {
+                    mediaFullyExpanded = false;
+                    showContent        = false;
+                    scrollProgress     = 0.99;
+                    lockScroll();
+                    applyState();
+                }
+            }
+
+            function handleWheel(e) {
+                if (!isLocked) return;
+
+                var delta       = e.deltaY * 0.0009;
+                var newProgress = Math.min(Math.max(scrollProgress + delta, 0), 1);
+
+                // Progress 0'da ve yukarı scroll → kilidi aç, sayfayı serbest bırak
+                if (newProgress <= 0 && e.deltaY < 0) {
+                    scrollProgress = 0;
+                    unlockScroll();
+                    applyState();
+                    return;
+                }
+
+                e.preventDefault();
+                scrollProgress = newProgress;
+
+                if (scrollProgress >= 1) {
+                    mediaFullyExpanded = true;
+                    showContent        = true;
+                    unlockScroll(); // Tam açıldıktan sonra normal scroll'a izin ver
+                } else if (scrollProgress < 0.75) {
+                    showContent = false;
+                }
+                applyState();
+            }
+
+            function handleTouchStart(e) {
+                if (isLocked) touchStartY = e.touches[0].clientY;
+            }
+
+            function handleTouchMove(e) {
+                if (!touchStartY || !isLocked) return;
+
+                var touchY  = e.touches[0].clientY;
+                var deltaY  = touchStartY - touchY;
+                var factor  = deltaY < 0 ? 0.008 : 0.005;
+                var newProgress = Math.min(Math.max(scrollProgress + deltaY * factor, 0), 1);
+
+                if (newProgress <= 0 && deltaY < 0) {
+                    scrollProgress = 0;
+                    unlockScroll();
+                    applyState();
+                    touchStartY = touchY;
+                    return;
+                }
+
+                e.preventDefault();
+                scrollProgress = newProgress;
+
+                if (scrollProgress >= 1) {
+                    mediaFullyExpanded = true;
+                    showContent        = true;
+                    unlockScroll();
+                } else if (scrollProgress < 0.75) {
+                    showContent = false;
+                }
+                applyState();
+                touchStartY = touchY;
+            }
+
+            function handleTouchEnd() { touchStartY = 0; }
+
+            window.addEventListener('scroll',     handleScroll,     { passive: true });
+            window.addEventListener('wheel',      handleWheel,      { passive: false });
+            window.addEventListener('touchstart', handleTouchStart, { passive: false });
+            window.addEventListener('touchmove',  handleTouchMove,  { passive: false });
+            window.addEventListener('touchend',   handleTouchEnd);
+
+            window.addEventListener('resize', function() {
+                if (isLocked) lockScroll(); // Yeniden hesapla ve sabitle
+            });
+
+            applyState();
+        })();
+
+        // ========== FAQ: Animated Shader Background ==========
+        (function initFaqShader() {
+            var canvas = document.getElementById('faq-shader-canvas');
+            if (!canvas) return;
+            var gl = canvas.getContext('webgl2');
+            if (!gl) return;
+
+            var vertSrc = '#version 300 es\nprecision highp float;\nin vec4 position;\nvoid main(){gl_Position=position;}';
+            var fragSrc = '#version 300 es\n' +
+'precision highp float;\n' +
+'out vec4 O;\n' +
+'uniform vec2 resolution;\n' +
+'uniform float time;\n' +
+'#define FC gl_FragCoord.xy\n' +
+'#define T time\n' +
+'#define R resolution\n' +
+'#define MN min(R.x,R.y)\n' +
+'float rnd(vec2 p){p=fract(p*vec2(12.9898,78.233));p+=dot(p,p+34.56);return fract(p.x*p.y);}\n' +
+'float noise(in vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);float a=rnd(i),b=rnd(i+vec2(1,0)),c=rnd(i+vec2(0,1)),d=rnd(i+1.);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}\n' +
+'float fbm(vec2 p){float t=.0,a=1.;mat2 m=mat2(1.,-.5,.2,1.2);for(int i=0;i<5;i++){t+=a*noise(p);p*=2.*m;a*=.5;}return t;}\n' +
+'float clouds(vec2 p){float d=1.,t=.0;for(float i=.0;i<3.;i++){float a=d*fbm(i*10.+p.x*.2+.2*(1.+i)*p.y+d+i*i+p);t=mix(t,d,a);d=a;p*=2./(i+1.);}return t;}\n' +
+'void main(void){vec2 uv=(FC-.5*R)/MN,st=uv*vec2(2,1);vec3 col=vec3(0.0);float bg=clouds(vec2(st.x+T*.3,-st.y));uv*=1.-.2*(sin(T*.15)*.5+.5);for(float i=1.;i<12.;i++){uv+=.09*cos(i*vec2(.1+.01*i,.8)+i*i+T*.35+.09*uv.x);vec2 p=uv;float d=length(p);col+=.0009/max(d,0.01)*vec3(0.55,0.60,0.70);float b=noise(i+p+bg*1.4);col+=.0015*b/length(max(p,vec2(b*p.x*.02,p.y)))*vec3(0.50,0.55,0.65);col=mix(col,vec3(bg*.18,bg*.20,bg*.28),d*0.6);}O=vec4(clamp(col,0.,1.),1.);}';
+
+            function compileShader(type, src) {
+                var s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+
+            var vs = compileShader(gl.VERTEX_SHADER, vertSrc);
+            var fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+            var prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            var buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1,-1,-1,1,1,1,-1]), gl.STATIC_DRAW);
+            var pos = gl.getAttribLocation(prog, 'position');
+            gl.enableVertexAttribArray(pos);
+            gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+            var uRes = gl.getUniformLocation(prog, 'resolution');
+            var uTime = gl.getUniformLocation(prog, 'time');
+
+            function resize() {
+                var dpr = Math.max(1, window.devicePixelRatio * 0.6);
+                canvas.width  = canvas.offsetWidth  * dpr;
+                canvas.height = canvas.offsetHeight * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+
+            var rafId;
+            function loop(now) {
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.uniform1f(uTime, now * 1e-3);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                rafId = requestAnimationFrame(loop);
+            }
+
+            // Yalnızca FAQ section görünürken çalıştır (performans)
+            var faqSection = document.getElementById('faq');
+            var shaderRunning = false;
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting && !shaderRunning) {
+                        shaderRunning = true;
+                        resize();
+                        rafId = requestAnimationFrame(loop);
+                    } else if (!entry.isIntersecting && shaderRunning) {
+                        shaderRunning = false;
+                        cancelAnimationFrame(rafId);
+                    }
+                });
+            }, { threshold: 0.05 });
+            if (faqSection) observer.observe(faqSection);
+            window.addEventListener('resize', function() { if (shaderRunning) resize(); });
+        })();
+
+        console.log('🚀 All animations initialized successfully!');
+
+        // ========== Navbar Renk Değişimi (Açık Section Tespiti) ==========
+        (function navColorInit() {
+            var nav = document.getElementById('main-nav');
+            if (!nav) return;
+            var lightSectionIds = ['video', 'faq'];
+            function updateNavColor() {
+                var navBottom = nav.getBoundingClientRect().bottom;
+                var isLight = lightSectionIds.some(function(id) {
+                    var s = document.getElementById(id);
+                    if (!s) return false;
+                    var r = s.getBoundingClientRect();
+                    return r.top <= navBottom && r.bottom >= 0;
+                });
+                nav.classList.toggle('nav-light', isLight);
+            }
+            window.addEventListener('scroll', updateNavColor, { passive: true });
+            updateNavColor();
+        })();
+    </script>
+</body>
+
+</html>

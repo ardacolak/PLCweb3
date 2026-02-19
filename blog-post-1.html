@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Akıllı Fabrikalara Geçiş: IoT Teknolojisinin Rolü - Indust.One Blog">
+    <title>Akıllı Fabrikalara Geçiş: IoT Teknolojisinin Rolü | Indust.One</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0A',
+                        secondary: '#1A1A1A',
+                        cta: '#2B66BE',
+                        dark: '#000000',
+                        accent: '#2B66BE',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .navbar-float { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)); }
+    </style>
+    </head>
+<body class="bg-white text-gray-900 antialiased">
+    
+    <!-- Navbar -->
+    <nav class="fixed top-4 left-4 right-4 z-50 navbar-float bg-black/95 rounded-2xl border border-cta/40 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-2xl font-heading font-bold text-white hover:text-cta transition-colors cursor-pointer flex items-center gap-2">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-cta"></i>
+                    Indust.One
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">İletişim</a>
+                </div>
+                <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-cta hover:bg-cta/90 text-white px-5 py-2.5 rounded-xl font-medium transition-all cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Demo Talep Et
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-cta/30 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer">İletişim</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <header class="relative h-[500px] mt-24 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="assets/img/blog-iot-hero.avif" alt="IoT Technology" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 h-full flex items-center justify-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-4">
+                    Akıllı Fabrikalara Geçiş: IoT Teknolojisinin Rolü
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-6">
+                    Endüstri 4.0 dönüşümünde IoT teknolojisinin fabrikalarınızı nasıl dönüştüreceğini keşfedin
+                </p>
+                <p class="text-sm text-gray-300">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-15">January 15, 2026</time>
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <article class="prose prose-lg max-w-none">
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Endüstri 4.0 devrimi, üretim sektöründe köklü bir dönüşümü beraberinde getiriyor. Bu dönüşümün kalbinde ise Nesnelerin İnterneti (IoT) teknolojisi yer alıyor. IoT, fabrikalarınızdaki makineleri, sensörleri ve cihazları birbirine bağlayarak gerçek zamanlı veri toplama ve analiz imkanı sunuyor.
+            </p>
+            
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">
+                IoT ile Makinelerinizi Akıllı Hale Getirin
+            </h2>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Indust.One platformu, PLC (Programlanabilir Mantık Denetleyicisi) entegrasyonu ile tüm marka makinelerinizden (Siemens, ABB, Allen-Bradley vb.) veri toplamanızı sağlar. Bu entegrasyon sayesinde makinelerinizin durumu, üretim miktarı, enerji tüketimi ve performans metrikleri anlık olarak izlenebilir.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                ThingsBoard dashboard teknolojisi ile toplanan bu veriler profesyonel bir görselleştirme panelinde sunulur. Grafikler, göstergeler ve gerçek zamanlı metrikler sayesinde fabrikanızın durumunu tek bakışta görebilir, hızlı kararlar alabilirsiniz.
+            </p>
+            
+            <figure class="my-8">
+                <img src="assets/img/blog-iot-content.avif" alt="Smart Factory" class="w-full h-auto rounded-lg shadow-lg">
+                <figcaption class="text-sm text-gray-500 mt-4 text-center italic">
+                    IoT teknolojisi ile bağlı makineler, akıllı fabrika ekosisteminin temelini oluşturur
+                </figcaption>
+            </figure>
+            
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">
+                Gerçek Zamanlı Veri ve Karar Verme
+            </h2>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                IoT teknolojisinin en büyük avantajlarından biri, verilerin gerçek zamanlı olarak toplanması ve işlenmesidir. Indust.One'un LLM (Büyük Dil Modeli) agent teknolojisi, bu verileri analiz ederek yapay zeka destekli öneriler sunar. Farklı dillerde çalışabilen bu AI ajanları, üretim süreçlerinizdeki sorunları önceden tespit eder ve çözüm önerileri sunar.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Örneğin, bir makinenin sıcaklık değeri normalin üzerine çıktığında, sistem otomatik olarak uyarı verir ve bakım ekibini bilgilendirir. Bu sayede planlanmamış duruşlar önlenir, üretim verimliliği artar.
+            </p>
+            
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">
+                Platform Bağımsız Erişim
+            </h2>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Indust.One'un platform bağımsız yapısı sayesinde, ThingsBoard dashboard'unuza web, tablet ve mobil cihazlardan 7/24 erişebilirsiniz. Bu, fabrika müdürlerinin ve üretim sorumlularının her yerden üretim süreçlerini izleyebilmesi ve kontrol edebilmesi anlamına gelir.
+            </p>
+            
+            <p class="text-gray-700 leading-relaxed mb-8">
+                IoT teknolojisi ile akıllı fabrikalara geçiş, artık bir seçenek değil, bir zorunluluk haline geliyor. Indust.One ile bu dönüşümü başlatın ve rekabet avantajı kazanın.
+            </p>
+        </article>
+        
+        <div class="mt-12 pt-8 border-t border-gray-200">
+            <a href="blog.html" class="inline-flex items-center gap-2 text-cta hover:text-cta/80 font-medium transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Blog'a Dön</span>
+            </a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/industaiq/" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@Indust.One" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Copyright &copy; Indust.One 2026. Tüm hakları saklıdır.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        lucide.createIcons();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                lucide.createIcons();
+            });
+        }
+    </script>
+    </body>
+</html>

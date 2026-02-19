@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Indust.One Blog - Endüstriyel IoT, Yapay Zeka ve Akıllı Fabrika Çözümleri Hakkında Yazılar">
+    <title>Blog | Indust.One</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0A',
+                        secondary: '#1A1A1A',
+                        cta: '#2B66BE',
+                        dark: '#000000',
+                        accent: '#2B66BE',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Poppins + Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Navbar */
+        .navbar-float {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Blog Post Hover */
+        .blog-post {
+            transition: all 0.3s ease;
+        }
+        .blog-post:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B66BE;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e4a8a;
+        }
+    </style>
+    </head>
+<body class="text-gray-900 antialiased" style="background-color: #FFFFF0;">
+    
+    <!-- Navbar -->
+    <nav class="fixed top-4 left-4 right-4 z-50 navbar-float bg-black/95 rounded-2xl border border-cta/40 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl font-heading font-bold text-white hover:text-cta transition-colors cursor-pointer flex items-center gap-2">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-cta"></i>
+                    Indust.One
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">İletişim</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-cta hover:bg-cta/90 text-white px-5 py-2.5 rounded-xl font-medium transition-all cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Demo Talep Et
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-cta/30 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer">İletişim</a>
+                    <a href="index.html#contact" class="inline-flex items-center justify-center gap-2 bg-cta text-white px-5 py-2.5 rounded-xl font-medium cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Demo Talep Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <header class="relative h-[400px] mt-24 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="assets/img/blog-hero.avif" alt="Indust.One Blog" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/80"></div>
+        </div>
+        <div class="relative z-10 h-full flex items-center justify-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl md:text-6xl font-heading font-bold text-white mb-4">
+                    Indust.One Blog
+                </h1>
+                <p class="text-xl text-gray-200">
+                    Endüstriyel IoT ve Yapay Zeka ile İlgili Güncel Yazılar
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Blog Posts -->
+        <div class="space-y-12">
+            
+            <!-- Blog Post 1 -->
+            <article class="blog-post border-b border-gray-200 pb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3">
+                    <a href="blog-post-1.html" class="hover:text-cta transition-colors">Akıllı Fabrikalara Geçiş: IoT Teknolojisinin Rolü</a>
+                </h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    Endüstri 4.0 dönüşümünde IoT teknolojisinin fabrikalarınızı nasıl dönüştüreceğini keşfedin. PLC entegrasyonu ve gerçek zamanlı veri toplama ile üretim verimliliğinizi artırın.
+                </p>
+                <p class="text-sm text-gray-500 mb-4">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-15">January 15, 2026</time>
+                </p>
+            </article>
+            
+            <!-- Blog Post 2 -->
+            <article class="blog-post border-b border-gray-200 pb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3">
+                    <a href="blog-post-2.html" class="hover:text-cta transition-colors">Indust.One ile Makinelerden Veri Toplama ve OEE Analizi</a>
+                </h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    Indust.One platformu ile ThingsBoard dashboard kullanarak makinelerinizden toplanan verileri görselleştirin ve OEE (Overall Equipment Effectiveness) analizi yaparak üretim performansınızı optimize edin.
+                </p>
+                <p class="text-sm text-gray-500 mb-4">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-08">January 8, 2026</time>
+                </p>
+            </article>
+            
+            <!-- Blog Post 3 -->
+            <article class="blog-post border-b border-gray-200 pb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3">
+                    <a href="blog-post-3.html" class="hover:text-cta transition-colors">Endüstri 4.0 ve Akıllı Fabrika: Dijital Fabrikalar Nasıl Çalışır?</a>
+                </h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    Dijital fabrika ekosistemini anlayın. PLC entegrasyonu, ThingsBoard dashboard ve LLM agent teknolojileri ile akıllı fabrika çözümlerinin temellerini öğrenin.
+                </p>
+                <p class="text-sm text-gray-500 mb-4">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-20">January 20, 2026</time>
+                </p>
+            </article>
+            
+            <!-- Blog Post 4 -->
+            <article class="blog-post border-b border-gray-200 pb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3">
+                    <a href="blog-post-4.html" class="hover:text-cta transition-colors">Endüstriyel Makine Veri Toplama ile Üretimde Dijital Dönüşüm</a>
+                </h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    Ekstra ekipmana ihtiyaç duymadan endüstriyel makinelerinizden veri toplayın. PLC entegrasyonu ile üretim süreçlerinizi dijitalleştirin ve verimliliği artırın.
+                </p>
+                <p class="text-sm text-gray-500 mb-4">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-10">January 10, 2026</time>
+                </p>
+            </article>
+            
+            <!-- Blog Post 5 -->
+            <article class="blog-post border-b border-gray-200 pb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-3">
+                    <a href="blog-post-5.html" class="hover:text-cta transition-colors">Yapay Zeka Destekli Karar Verme: LLM Agent ile Akıllı Fabrika Yönetimi</a>
+                </h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    Büyük dil modelleri (LLM) ile fabrikanızda yapay zeka destekli karar verme süreçlerini hayata geçirin. Farklı dillerde çalışan AI ajanları ile üretim optimizasyonu.
+                </p>
+                <p class="text-sm text-gray-500 mb-4">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-25">January 25, 2026</time>
+                </p>
+            </article>
+            
+        </div>
+        
+        <!-- Pagination -->
+        <div class="mt-12 flex justify-end">
+            <a href="#" class="inline-flex items-center gap-2 bg-cta hover:bg-cta/90 text-white px-6 py-3 rounded-lg font-medium transition-all cursor-pointer">
+                <span>OLDER POSTS</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 py-12 mt-16" style="background-color: #FFFFF0;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center gap-6">
+                <!-- Social Media Icons -->
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/industaiq/" class="w-12 h-12 bg-gray-800 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@Indust.One" class="w-12 h-12 bg-gray-800 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                    </a>
+                </div>
+                
+                <!-- Copyright -->
+                <p class="text-gray-500 text-sm">
+                    Copyright &copy; Indust.One 2026. Tüm hakları saklıdır.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                // Animate hamburger to X
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                lucide.createIcons();
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const navbar = document.querySelector('nav');
+                    const navbarHeight = navbar ? navbar.offsetHeight + 20 : 100;
+                    const targetPosition = target.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        if (icon) {
+                            icon.setAttribute('data-lucide', 'menu');
+                            lucide.createIcons();
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    </body>
+</html>

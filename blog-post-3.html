@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Endüstri 4.0 ve Akıllı Fabrika: Dijital Fabrikalar Nasıl Çalışır? - Indust.One Blog">
+    <title>Endüstri 4.0 ve Akıllı Fabrika: Dijital Fabrikalar Nasıl Çalışır? | Indust.One</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#0A0A0A', secondary: '#1A1A1A', cta: '#2B66BE', dark: '#000000', accent: '#2B66BE' },
+                    fontFamily: { heading: ['Poppins', 'sans-serif'], body: ['Open Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .navbar-float { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)); }
+    </style>
+    </head>
+<body class="bg-white text-gray-900 antialiased">
+    <nav class="fixed top-4 left-4 right-4 z-50 navbar-float bg-black/95 rounded-2xl border border-cta/40 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-2xl font-heading font-bold text-white hover:text-cta transition-colors cursor-pointer flex items-center gap-2">
+                    <i data-lucide="brain-circuit" class="w-8 h-8 text-cta"></i>
+                    Indust.One
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer font-medium">İletişim</a>
+                </div>
+                <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-cta hover:bg-cta/90 text-white px-5 py-2.5 rounded-xl font-medium transition-all cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Demo Talep Et
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-cta/30 pt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="index.html#about" class="text-white hover:text-cta transition-colors cursor-pointer">Hakkımızda</a>
+                    <a href="index.html#features" class="text-white hover:text-cta transition-colors cursor-pointer">Özellikler</a>
+                    <a href="index.html#faq" class="text-white hover:text-cta transition-colors cursor-pointer">SSS</a>
+                    <a href="blog.html" class="text-white hover:text-cta transition-colors cursor-pointer">Blog</a>
+                    <a href="index.html#contact" class="text-white hover:text-cta transition-colors cursor-pointer">İletişim</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <header class="relative h-[500px] mt-24 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="assets/img/blog-industry4-hero.avif" alt="Industry 4.0" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 h-full flex items-center justify-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-4">
+                    Endüstri 4.0 ve Akıllı Fabrika: Dijital Fabrikalar Nasıl Çalışır?
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-6">
+                    Dijital fabrika ekosistemini anlayın. PLC entegrasyonu, ThingsBoard dashboard ve LLM agent teknolojileri
+                </p>
+                <p class="text-sm text-gray-300">
+                    Posted by <span class="font-semibold">Indust.One</span> on <time datetime="2026-01-20">January 20, 2026</time>
+                </p>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <article class="prose prose-lg max-w-none">
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Endüstri 4.0, üretim sektöründe dijitalleşme, otomasyon ve veri değişimi teknolojilerinin birleşmesiyle ortaya çıkan dördüncü sanayi devrimidir. Akıllı Fabrika kavramı ise bu devrimin en somut örneğidir.
+            </p>
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">Dijital Fabrika Ekosistemi</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Bir dijital fabrika, üç temel bileşenden oluşur: <strong>Veri Toplama</strong>, <strong>Veri Görselleştirme</strong> ve <strong>Akıllı Karar Verme</strong>. Indust.One platformu, bu üç bileşeni tek bir çözümde birleştirir.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                <strong>1. PLC Entegrasyonu ile Veri Toplama:</strong> Tüm major PLC markalarıyla (Siemens, ABB, Allen-Bradley vb.) tam uyumlu çalışan sistem, makinelerinizden gerçek zamanlı veri toplar. Modbus, OPC UA ve Ethernet/IP protokolleri üzerinden veri aktarımı yapılır.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                <strong>2. ThingsBoard Dashboard ile Görselleştirme:</strong> Toplanan veriler profesyonel bir dashboard'da görselleştirilir. Grafikler, göstergeler, tablolar ve haritalar ile üretim süreçlerinizi tek ekrandan izleyebilirsiniz.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                <strong>3. LLM Agent ile Akıllı Karar Verme:</strong> Büyük dil modelleri (LLM) ile çalışan yapay zeka ajanları, toplanan verileri analiz eder ve iyileştirme önerileri sunar. Farklı dillerde çalışabilen bu sistem, global fabrikalarda kullanılabilir.
+            </p>
+            <figure class="my-8">
+                <img src="assets/img/blog-industry4-content.avif" alt="Digital Factory" class="w-full h-auto rounded-lg shadow-lg">
+                <figcaption class="text-sm text-gray-500 mt-4 text-center italic">
+                    Endüstri 4.0 ile dijital fabrikalar, veri odaklı karar verme süreçlerini hayata geçirir
+                </figcaption>
+            </figure>
+            <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4 mt-12">Platform Bağımsız Erişim</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                Indust.One'un platform bağımsız yapısı sayesinde, ThingsBoard dashboard'unuza web, tablet ve mobil cihazlardan 7/24 erişebilirsiniz. Bu, fabrika yöneticilerinin her yerden üretim süreçlerini izleyebilmesi ve kontrol edebilmesi anlamına gelir.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-8">
+                Endüstri 4.0 ve akıllı fabrika teknolojileri ile fabrikanızı geleceğe taşıyın. Indust.One ile dijital dönüşüm yolculuğunuza başlayın.
+            </p>
+        </article>
+        <div class="mt-12 pt-8 border-t border-gray-200">
+            <a href="blog.html" class="inline-flex items-center gap-2 text-cta hover:text-cta/80 font-medium transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Blog'a Dön</span>
+            </a>
+        </div>
+    </main>
+    <footer class="bg-gray-800 border-t border-gray-700 py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <a href="https://www.instagram.com/industaiq/" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@Indust.One" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="youtube" class="w-5 h-5 text-white"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-700 hover:bg-cta rounded-full flex items-center justify-center transition-all cursor-pointer" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-white"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">Copyright &copy; Indust.One 2026. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                lucide.createIcons();
+            });
+        }
+    </script>
+    </body>
+</html>
